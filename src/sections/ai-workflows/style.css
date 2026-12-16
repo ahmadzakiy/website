@@ -1,0 +1,44 @@
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/df268ff4357a0d96fcf30d8e876445b9345e2ab45b416ef998365ad4aef296c8/assets/averta-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/df268ff4357a0d96fcf30d8e876445b9345e2ab45b416ef998365ad4aef296c8/assets/averta-semibold.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+@scope (.ai-workflows-root){
+*{box-sizing:border-box}}
+@scope (.ai-workflows-root){
+:scope{-webkit-font-smoothing:antialiased;margin:0;background:#fbfbfc;color:#000;font-family:Averta,Arial,sans-serif;font-size:16px;line-height:1.5}}
+@scope (.ai-workflows-root){
+.workflow-section{padding:61px 32px 19px;min-height:829px}}
+@scope (.ai-workflows-root){
+.workflow-card{width:100%;max-width:1040px;margin:0 auto;display:flow-root}}
+@scope (.ai-workflows-root){
+.workflow-header{max-width:880px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}}
+@scope (.ai-workflows-root){
+h1{font-size:40px;font-weight:600;line-height:44px;letter-spacing:-2px;margin:0}}
+@scope (.ai-workflows-root){
+.workflow-description{font-size:16px;line-height:24px;font-weight:400;color:#6d727e;margin:16px 0 24px}}
+@scope (.ai-workflows-root){
+.start-button{display:flex;position:relative;overflow:hidden;align-items:center;justify-content:center;background:#000;color:#fff;border-radius:100px;text-decoration:none;font-size:14px;line-height:21px;font-weight:600;padding:10px 20px;isolation:isolate}}
+@scope (.ai-workflows-root){
+.button-fill{position:absolute;bottom:0;left:0;width:100%;height:0;background:#4580f7;border-radius:80% 80% 0 0;transition:height .3s ease;z-index:-1}}
+@scope (.ai-workflows-root){
+.start-button:hover .button-fill,.start-button:focus-visible .button-fill{height:150%}}
+@scope (.ai-workflows-root){
+.start-button:focus-visible{outline:2px solid #4580f7;outline-offset:4px}}
+@scope (.ai-workflows-root){
+.workflow-panel{display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden;height:480px;margin:48px 0;border-radius:24px;padding:0 7.69231%;background-image:url('https://assets.21st.dev/42nd/studio/df268ff4357a0d96fcf30d8e876445b9345e2ab45b416ef998365ad4aef296c8/assets/gradient.webp');background-position:center;background-size:cover}}
+@scope (.ai-workflows-root){
+.workflow-artwork{width:80%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}}
+@scope (.ai-workflows-root){
+.workflow-artwork img{display:block;width:100%;max-width:100%;height:auto;margin-top:3.5%}}
+@media(max-width:767px){
+@scope (.ai-workflows-root){.workflow-section{padding:48px 24px 0;min-height:100vh}}
+@scope (.ai-workflows-root){h1{font-size:32px;line-height:36px;letter-spacing:-1.6px}}
+@scope (.ai-workflows-root){.workflow-panel{height:auto;margin-top:32px;padding:64px 7.69231%}}
+@scope (.ai-workflows-root){.workflow-artwork{width:100%}}
+@scope (.ai-workflows-root){.workflow-artwork img{width:130%;max-width:none}}}
+@media(max-width:479px){
+@scope (.ai-workflows-root){.workflow-section{padding:40px 20px 0}}
+@scope (.ai-workflows-root){h1{font-size:28px;line-height:32px;letter-spacing:-1.4px}}
+@scope (.ai-workflows-root){.workflow-panel{border-radius:20px;padding:40px 24px;margin-top:40px}}}
+:where(.ai-workflows-root) :where(ol, ul, menu) { list-style: revert; margin: revert; padding: revert; }
+:where(.ai-workflows-root) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; margin: revert; }
+:where(.ai-workflows-root) :where(p, blockquote, figure, dl, dd) { margin: revert; }
+:where(.ai-workflows-root) :where(img, video, svg) { max-width: revert; }

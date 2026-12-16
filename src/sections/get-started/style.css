@@ -1,0 +1,54 @@
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/06fcdc8163a410b729ea0074a91aeddd10e990e3a305dcb2f6084d332a1500a8/assets/regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/06fcdc8163a410b729ea0074a91aeddd10e990e3a305dcb2f6084d332a1500a8/assets/semibold.woff') format('woff');font-weight:600;font-display:swap}
+@scope (.get-started-root){
+*{box-sizing:border-box}}
+@scope (.get-started-root){
+:scope,:scope,:scope{margin:0;min-height:100%}}
+@scope (.get-started-root){
+:scope{background:#fff;font-family:Averta,Arial,sans-serif;color:white;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}}
+@scope (.get-started-root){
+.get-started{padding:0 16px}}
+@scope (.get-started-root){
+.cta{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:#0878f5 url('https://assets.21st.dev/42nd/studio/06fcdc8163a410b729ea0074a91aeddd10e990e3a305dcb2f6084d332a1500a8/assets/gradient-poster.webp') center/cover}}
+@scope (.get-started-root){
+.gradient{position:absolute;top:0;left:0;width:100%;height:auto;aspect-ratio:2;z-index:-1;background:url('https://assets.21st.dev/42nd/studio/06fcdc8163a410b729ea0074a91aeddd10e990e3a305dcb2f6084d332a1500a8/assets/gradient.jpg') center/cover}}
+@scope (.get-started-root){
+.content{padding:184px 5%;display:flex;flex-direction:column;align-items:center;text-align:center;animation:get-started-reveal 1s cubic-bezier(.165,.84,.44,1) both}}
+@scope (.get-started-root){
+h1{font-size:40px;line-height:44px;font-weight:600;margin:0;letter-spacing:-2px}}
+@scope (.get-started-root){
+.brand-line{display:flex;align-items:center;gap:12px;font-size:40px;line-height:44px;font-weight:600}}
+@scope (.get-started-root){
+.brand-line>span{letter-spacing:-2px}}
+@scope (.get-started-root){
+.brand-line img{width:210.85px;height:auto;display:block}}
+@scope (.get-started-root){
+.content p{font-size:16px;line-height:24px;max-width:391px;margin:12px 0 32px}}
+@scope (.get-started-root){
+.start-button{position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;isolation:isolate;border-radius:100px;background:#000;padding:10px 20px;color:white;text-decoration:none;font-size:14px;line-height:21px;font-weight:600}}
+@scope (.get-started-root){
+.button-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:#4580f7;border-radius:80% 80% 0 0;transition:height .3s ease}}
+@scope (.get-started-root){
+.button-label{position:relative}}
+@scope (.get-started-root){
+.start-button:hover .button-fill,.start-button:focus-visible .button-fill{height:150%}}
+@scope (.get-started-root){
+.start-button:focus-visible{outline:2px solid white;outline-offset:4px}}
+@keyframes get-started-reveal{from{opacity:0;transform:translateY(100px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:991px){
+@scope (.get-started-root){.gradient{width:120%;left:-10%}}}
+@media(max-width:767px){
+@scope (.get-started-root){.gradient{width:140%;left:-20%}}
+@scope (.get-started-root){.content{padding:96px 5%}}
+@scope (.get-started-root){h1,.brand-line{font-size:28px;line-height:35.84px}}
+@scope (.get-started-root){.brand-line img{width:150.44px}}
+@scope (.get-started-root){.content p{font-size:14px;line-height:21px;margin-bottom:24px}}}
+@media(max-width:479px){
+@scope (.get-started-root){.gradient{width:200%;left:-50%}}}
+@media(prefers-reduced-motion:reduce){
+@scope (.get-started-root){.content{animation:none}}
+@scope (.get-started-root){.button-fill{transition-duration:.01s}}}
+:where(.get-started-root) :where(ol, ul, menu) { list-style: revert; margin: revert; padding: revert; }
+:where(.get-started-root) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; margin: revert; }
+:where(.get-started-root) :where(p, blockquote, figure, dl, dd) { margin: revert; }
+:where(.get-started-root) :where(img, video, svg) { max-width: revert; }

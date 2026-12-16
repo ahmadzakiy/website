@@ -1,0 +1,367 @@
+[
+  {
+    "label": "AI Agents",
+    "groups": [
+      {
+        "category": "AI Agents",
+        "heading": "Your always-on revenue team",
+        "body": "Specialized Al agents that help you find leads, run outreach, handle replies and more.",
+        "links": [
+          {
+            "text": "View all AI Agents",
+            "href": "https://instantly.ai/ai-agents"
+          }
+        ]
+      },
+      {
+        "category": "Core Agents",
+        "links": [
+          {
+            "text": "Pulse",
+            "desc": "Frontier AI for Sales",
+            "href": "https://instantly.ai/pulse-1"
+          },
+          {
+            "text": "Build",
+            "desc": "Create custom landing pages that drive revenue",
+            "href": "https://instantly.ai/ai-agents/ai-website-builder"
+          },
+          {
+            "text": "Website Chat Agent",
+            "desc": "Turn Website Visitors into conversations",
+            "href": "https://instantly.ai/ai-agents/website-chat-agent"
+          },
+          {
+            "text": "Inbound Agent",
+            "desc": "Turn More Inbound Leads Into Clients",
+            "href": "https://instantly.ai/ai-agents/inbound-agent"
+          },
+          {
+            "text": "Slack Agent",
+            "desc": "Your Instantly teammate",
+            "href": "https://instantly.ai/ai-agents/slack-agent"
+          },
+          {
+            "text": "Al Reply Agent",
+            "desc": "Handle and qualify replies at scale",
+            "href": "https://instantly.ai/ai-agents/reply-agent"
+          },
+          {
+            "text": "Lead Finder Agent",
+            "desc": "Discover high-intent prospects",
+            "href": "https://instantly.ai/ai-agents/lead-generation-agent"
+          },
+          {
+            "text": "Al Partnership Agent",
+            "desc": "Find and manage partnership opportunities",
+            "href": "https://instantly.ai/ai-agents/ai-partnership-agent"
+          },
+          {
+            "text": "Al Investment Agent",
+            "desc": "Research and analyze opportunities",
+            "href": "https://instantly.ai/ai-agents/ai-investment-agent"
+          }
+        ]
+      },
+      {
+        "links": [
+          {
+            "text": "Al Recruiting Agent",
+            "desc": "Source and screen top talent",
+            "href": "https://instantly.ai/ai-agents/ai-recruitment-agent"
+          },
+          {
+            "text": "Al User Research Agent",
+            "desc": "Turn customer insights into action",
+            "href": "https://instantly.ai/ai-agents/ai-user-research-agent"
+          },
+          {
+            "text": "Instantly AI",
+            "desc": "Your Instantly AI assistant ",
+            "href": "https://instantly.ai/copilot"
+          },
+          {
+            "text": "Al SDR",
+            "desc": "Autonomous AI sales development rep",
+            "href": "https://instantly.ai/ai-agents/ai-sdr-agent"
+          },
+          {
+            "text": "Al BDR",
+            "desc": "Finds and researches net-new accounts",
+            "href": "https://instantly.ai/ai-bdr"
+          }
+        ]
+      }
+    ],
+    "card": [
+      {
+        "href": "https://instantly.ai/ai-agents",
+        "img": "https://cdn.prod.website-files.com/63860c8c65e7bef4a1eeebeb/6adf8f6ed22d91dd3b7769f4_Step%205%20(1).avif",
+        "title": "Build your Al-powered growth engine",
+        "body": "Combine multiple agents to find leads, run outreach, handle replies and more."
+      }
+    ]
+  },
+  {
+    "label": "Products",
+    "groups": [
+      {
+        "category": "Products",
+        "heading": "Your unfair advantage in outbound",
+        "body": "Everything you need to find prospects, launch smarter campaigns and scale conversations that convert.",
+        "links": []
+      },
+      {
+        "category": "Lead Generation & Data",
+        "links": [
+          {
+            "text": "AI Client Finder",
+            "href": "https://instantly.ai/ai-agents/ai-client-finder"
+          },
+          {
+            "text": "Lead Database",
+            "href": "https://instantly.ai/b2b-lead-finder"
+          },
+          {
+            "text": "Verification",
+            "href": "https://instantly.ai/email-verification"
+          },
+          {
+            "text": "Website Visitors",
+            "href": "https://instantly.ai/website-visitors"
+          }
+        ]
+      },
+      {
+        "category": "Outreach & Engagement",
+        "links": [
+          {
+            "text": "Outreach",
+            "href": "https://instantly.ai/outreach"
+          },
+          {
+            "text": "CRM",
+            "href": "https://instantly.ai/crm"
+          },
+          {
+            "text": "Automations",
+            "href": "https://instantly.ai/ai-agents/automations"
+          }
+        ]
+      },
+      {
+        "category": "Email Infrastructure",
+        "links": [
+          {
+            "text": "AirMail",
+            "href": "https://instantly.ai/airmail"
+          },
+          {
+            "text": "Email Accounts",
+            "href": "https://instantly.ai/email-accounts"
+          }
+        ]
+      },
+      {
+        "category": "Deliverability & Infrastructure",
+        "links": [
+          {
+            "text": "Deliverability",
+            "href": "https://instantly.ai/email-warmup"
+          },
+          {
+            "text": "Inbox Placement",
+            "href": "https://instantly.ai/inbox-placement"
+          },
+          {
+            "text": "Managed Services",
+            "href": "https://instantly.ai/vip"
+          }
+        ]
+      }
+    ],
+    "card": []
+  },
+  {
+    "label": "Use Cases",
+    "groups": [
+      {
+        "category": "Sales & Growth",
+        "links": [
+          {
+            "text": "Sales",
+            "href": "https://instantly.ai/sales"
+          },
+          {
+            "text": "Sales Development",
+            "href": "https://instantly.ai/sales-development"
+          },
+          {
+            "text": "Marketing",
+            "href": "https://instantly.ai/marketing"
+          },
+          {
+            "text": "Developers",
+            "href": "https://instantly.ai/developers"
+          }
+        ]
+      },
+      {
+        "category": "Business Types",
+        "links": [
+          {
+            "text": "Agencies",
+            "href": "https://instantly.ai/agency"
+          },
+          {
+            "text": "Freelancers",
+            "href": "https://instantly.ai/freelancers"
+          },
+          {
+            "text": "Founders",
+            "href": "https://instantly.ai/founders"
+          }
+        ]
+      },
+      {
+        "category": "Advanced & Specialized",
+        "links": [
+          {
+            "text": "Enterprise",
+            "href": "https://instantly.ai/enterprise"
+          },
+          {
+            "text": "VIP Service",
+            "href": "https://instantly.ai/vip"
+          }
+        ]
+      }
+    ],
+    "card": [
+      {
+        "href": "https://instantly.ai/cold-email-benchmark-report-2026",
+        "img": "https://cdn.prod.website-files.com/63860c8c65e7bef4a1eeebeb/6a19d348f9787923d267a99f_352c8ea0615d13a07fe25f097c4882cd_nav-dropdown_right.avif",
+        "title": "Read The Cold Email Bench Report 2026",
+        "body": "Explore the latest trends"
+      }
+    ]
+  },
+  {
+    "label": "Resources",
+    "groups": [
+      {
+        "category": "Why Instantly",
+        "links": [
+          {
+            "text": "Case Studies",
+            "href": "https://instantly.ai/case-studies"
+          },
+          {
+            "text": "Reviews",
+            "href": "https://instantly.ai/reviews"
+          },
+          {
+            "text": "Free Email Checker",
+            "href": "https://instantly.ai/email-checker"
+          },
+          {
+            "text": "Demo Video",
+            "href": "https://instantly.ai/demo-video"
+          }
+        ]
+      },
+      {
+        "category": "Learn & Explore",
+        "links": [
+          {
+            "text": "Academy",
+            "href": "https://instantly.ai/academy"
+          },
+          {
+            "text": "Blog",
+            "href": "https://instantly.ai/blog"
+          },
+          {
+            "text": "Daily Live Show",
+            "href": "https://instantly.ai/resources/show"
+          }
+        ]
+      },
+      {
+        "category": "Community",
+        "links": [
+          {
+            "text": "Slack Community",
+            "href": "https://instantly.ai/slack-community"
+          },
+          {
+            "text": "Facebook Group",
+            "href": "https://www.facebook.com/groups/coldemailmasterclass"
+          }
+        ]
+      },
+      {
+        "category": "Partners & Programs",
+        "links": [
+          {
+            "text": "Partner Programs",
+            "href": "https://instantly.ai/partners"
+          },
+          {
+            "text": "Solution Partners",
+            "href": "https://instantly.ai/solution-partners"
+          },
+          {
+            "text": "Experts",
+            "href": "https://instantly.ai/experts"
+          },
+          {
+            "text": "Meet Our Partners",
+            "href": "https://instantly.ai/marketplace"
+          },
+          {
+            "text": "Affiliate",
+            "href": "https://instantly.ai/affiliate"
+          },
+          {
+            "text": "Refer A Friend",
+            "href": "https://instantly.ai/refer-a-friend"
+          },
+          {
+            "text": "Instantly Creators",
+            "href": "https://instantly.ai/creators"
+          }
+        ]
+      },
+      {
+        "category": "Support & Developers",
+        "links": [
+          {
+            "text": "Help Desk",
+            "href": "https://help.instantly.ai/en/"
+          },
+          {
+            "text": "API",
+            "href": "https://developer.instantly.ai/"
+          },
+          {
+            "text": "Developers",
+            "href": "https://instantly.ai/developers"
+          },
+          {
+            "text": "Careers",
+            "href": "https://instantly.ai/careers"
+          }
+        ]
+      }
+    ],
+    "card": [
+      {
+        "href": "https://instantly.ai/case-studies/tymely",
+        "img": "https://cdn.prod.website-files.com/63860c8c65e7bef4a1eeebeb/6adf20257a025b8d395d6df8_Frame%202147231473%20(1).png",
+        "title": "$1.2M in Sales\nPipeline Generated",
+        "body": "See how Tymely generated 21 enterprise opportunities using Instantly."
+      }
+    ]
+  }
+]

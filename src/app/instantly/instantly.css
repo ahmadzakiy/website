@@ -1,0 +1,29 @@
+.header-navigation-root,
+.find-clients-instantly-root,
+.reach-clients-on-autopilot-root,
+.automate-your-outreach-root,
+.ai-workflows-root,
+.connect-your-tools-root,
+.optimized-for-revenue-root,
+.connect-instantly-to-chatgpt-root,
+.customer-testimonials-root,
+.get-started-root,
+.footer-root {
+  isolation: isolate;
+}
+
+/* portfolio.css uses these class names globally; neutralize leaks on this route. */
+.reach-clients-on-autopilot-root .section-heading {
+  display: block;
+  margin-bottom: 0;
+}
+
+.reach-clients-on-autopilot-root .section-heading > a {
+  color: #fff;
+}
+
+.header-navigation-root .site-header {
+  inset: auto;
+  padding-top: 0;
+  pointer-events: auto;
+}

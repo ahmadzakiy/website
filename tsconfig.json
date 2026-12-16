@@ -35,6 +35,9 @@
       ],
       "@/data/*": [
         "data/*"
+      ],
+      "@/sections/*": [
+        "sections/*"
       ]
     },
     "strictNullChecks": true

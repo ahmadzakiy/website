@@ -21,8 +21,8 @@ export default function WorkThumbnail({ src }: { src: string }) {
           setFailedSource(source)
         }
       }}
+      sizes="(min-width: 1024px) 540px, (min-width: 641px) 80vw, 92vw"
       src={resolvedSource}
-      unoptimized
       width={512}
     />
   )

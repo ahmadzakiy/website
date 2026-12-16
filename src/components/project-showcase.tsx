@@ -1,4 +1,7 @@
+"use client"
+
 import { type Project, projects } from "@/data/projects"
+import { Reveal, RevealGroup } from "./reveal"
 import WorkThumbnail from "./work-thumbnail"
 
 function destinationName(href: string) {
@@ -16,9 +19,9 @@ export default function ProjectShowcase({ items = projects }: { items?: readonly
   }
 
   return (
-    <div className="project-grid">
+    <RevealGroup className="project-grid">
       {items.map((project) => (
-        <article className="work-card" key={project.id}>
+        <Reveal as="article" className="work-card" key={project.id}>
           <a
             className="work-card-link"
             href={project.href}
@@ -34,8 +37,8 @@ export default function ProjectShowcase({ items = projects }: { items?: readonly
             </div>
             <span className="sr-only">Opens in a new tab</span>
           </a>
-        </article>
+        </Reveal>
       ))}
-    </div>
+    </RevealGroup>
   )
 }

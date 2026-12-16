@@ -1,0 +1,70 @@
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/6a18e8183e8641be804e41509a92c9a56a2be928f7621701a7bdd1f3238a9a4c/assets/averta-regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/6a18e8183e8641be804e41509a92c9a56a2be928f7621701a7bdd1f3238a9a4c/assets/averta-semibold.woff') format('woff');font-weight:600;font-display:swap}
+@scope (.customer-testimonials-root){
+*{box-sizing:border-box}}
+@scope (.customer-testimonials-root){:scope{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;margin:0;background:#fbfbfc;color:#000;font-family:Averta,Arial,sans-serif;font-size:16px;line-height:24px}}
+@scope (.customer-testimonials-root){button{font:inherit}}
+@scope (.customer-testimonials-root){p,h2{margin:0}}
+@scope (.customer-testimonials-root){.testimonial-page{padding-top:128px}}
+@scope (.customer-testimonials-root){.testimonials{width:100%;overflow:hidden;padding-bottom:128px}}
+@scope (.customer-testimonials-root){header{text-align:center;padding:0 5%}}
+@scope (.customer-testimonials-root){h2{font-size:40px;line-height:44px;font-weight:600;letter-spacing:-2px}}
+@scope (.customer-testimonials-root){header p{margin-top:16px;color:#6d727e}}
+@scope (.customer-testimonials-root){.carousel{margin-top:64px;width:100%;overflow:hidden;touch-action:pan-y;user-select:none}}
+@scope (.customer-testimonials-root){.track{display:flex;align-items:stretch;transition:transform 300ms ease;will-change:transform}}
+@scope (.customer-testimonials-root){.card{flex:none;height:auto;padding:32px;border:1px solid #ededef;border-radius:16px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:40px}}
+@scope (.customer-testimonials-root){.quote{font-size:20px;line-height:1.21;font-weight:400;white-space:pre-line}}
+@scope (.customer-testimonials-root){.card-bottom{display:flex;gap:20px;align-items:stretch;flex-shrink:0}}
+@scope (.customer-testimonials-root){.author{display:flex;align-items:center;gap:20px}}
+@scope (.customer-testimonials-root){.portrait{width:40px;height:40px;object-fit:cover;border-radius:12px;flex:none}}
+@scope (.customer-testimonials-root){.author-details{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}
+@scope (.customer-testimonials-root){.name{font-weight:600;font-size:16px;line-height:24px}}
+@scope (.customer-testimonials-root){.role{font-size:14px;line-height:21px;color:#6d727e;white-space:nowrap}}
+@scope (.customer-testimonials-root){.separator{width:1px;flex:none;background:#ededef}}
+@scope (.customer-testimonials-root){.logo{object-fit:contain;height:auto;margin:auto 0;flex:none}}
+@scope (.customer-testimonials-root){.logo-9,.logo-11{height:32px}}
+@scope (.customer-testimonials-root){.logo-10{height:40px}}
+@scope (.customer-testimonials-root){.arrows{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:64px}}
+@scope (.customer-testimonials-root){.arrow-border{display:block;width:56px;height:56px;border-radius:50%;padding:1px;background:linear-gradient(#6d727e33,#6d727e1a)}}
+@scope (.customer-testimonials-root){.arrow{width:100%;height:100%;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background:white;color:black;transition:background-color .3s,color .3s,opacity .3s;padding:0}}
+@scope (.customer-testimonials-root){.arrow.next{background:#4580f7;color:#fff}}
+@scope (.customer-testimonials-root){.arrow.prev:hover:not(:disabled){background:#4580f7;color:white}}
+@scope (.customer-testimonials-root){.arrow:disabled{opacity:.4;cursor:default;background:#fff;color:#000}}
+@scope (.customer-testimonials-root){.arrow:focus-visible{outline:2px solid #4580f7;outline-offset:4px}}
+@media(max-width:990px){
+@scope (.customer-testimonials-root){.testimonial-page{padding-top:80px}}
+@scope (.customer-testimonials-root){.testimonials{padding-bottom:80px}}
+@scope (.customer-testimonials-root){.carousel{margin-top:48px}}
+@scope (.customer-testimonials-root){.card{padding-left:28px;padding-right:28px}}
+@scope (.customer-testimonials-root){.arrows{margin-top:48px}}
+@scope (.customer-testimonials-root){.arrow-border{width:48px;height:48px}}
+@scope (.customer-testimonials-root){.logo-1{max-width:80px}}}
+@media(max-width:767px){
+@scope (.customer-testimonials-root){h2{font-size:32px;line-height:36px;letter-spacing:-1.6px}}
+@scope (.customer-testimonials-root){.testimonial-page{padding-top:64px}}
+@scope (.customer-testimonials-root){.testimonials{padding-bottom:64px}}
+@scope (.customer-testimonials-root){.card{padding-left:24px;padding-right:24px;gap:32px;height:430px}}
+@scope (.customer-testimonials-root){.quote{font-size:18px;line-height:1.3}}
+@scope (.customer-testimonials-root){.author{gap:14px}}
+@scope (.customer-testimonials-root){.author-details{gap:4px}}
+@scope (.customer-testimonials-root){.separator,.logo{display:none}}
+@scope (.customer-testimonials-root){.arrows{margin-top:40px}}
+@scope (.customer-testimonials-root){.role{white-space:normal}}
+@scope (.customer-testimonials-root){.quote-wrap:before{content:'“';display:block;font-size:48px;color:#4580f7;line-height:32px;margin-bottom:24px}}}
+@media(max-width:479px){
+@scope (.customer-testimonials-root){.carousel,.arrows{margin-top:32px}}}
+@scope (.customer-testimonials-root){
+
+.mobile-quote-logo{display:none}}
+@media(max-width:767px){
+@scope (.customer-testimonials-root){h2{font-size:28px;line-height:1.28;letter-spacing:-2px}}
+@scope (.customer-testimonials-root){header p{font-size:14px;line-height:21px;margin-top:8px}}
+@scope (.customer-testimonials-root){.card{height:auto}}
+@scope (.customer-testimonials-root){.quote{font-size:18px;line-height:1.21}}
+@scope (.customer-testimonials-root){.name{font-size:14px;line-height:21px}}
+@scope (.customer-testimonials-root){.quote-wrap:before{display:none}}
+@scope (.customer-testimonials-root){.mobile-quote-logo{display:block;width:78px;height:32px;margin-bottom:24px}}}
+:where(.customer-testimonials-root) :where(ol, ul, menu) { list-style: revert; margin: revert; padding: revert; }
+:where(.customer-testimonials-root) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; margin: revert; }
+:where(.customer-testimonials-root) :where(p, blockquote, figure, dl, dd) { margin: revert; }
+:where(.customer-testimonials-root) :where(img, video, svg) { max-width: revert; }

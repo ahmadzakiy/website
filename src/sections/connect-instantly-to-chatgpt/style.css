@@ -1,0 +1,70 @@
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/8443bd0f5d6e63e6deab480e4a73f776acd797693791a45d1ffc730a6bf545af/assets/regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/8443bd0f5d6e63e6deab480e4a73f776acd797693791a45d1ffc730a6bf545af/assets/semibold.woff') format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/8443bd0f5d6e63e6deab480e4a73f776acd797693791a45d1ffc730a6bf545af/assets/bold.woff') format('woff');font-weight:700;font-display:swap}
+@scope (.connect-instantly-to-chatgpt-root){
+*{box-sizing:border-box}}
+@scope (.connect-instantly-to-chatgpt-root){:scope{margin:0;background:white;font-family:Averta,Arial,sans-serif;font-size:16px;line-height:24px;color:#6d727e}}
+@scope (.connect-instantly-to-chatgpt-root){main{padding:0 16px}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-section{position:relative;border-radius:24px;background:url('https://assets.21st.dev/42nd/studio/8443bd0f5d6e63e6deab480e4a73f776acd797693791a45d1ffc730a6bf545af/assets/background.png') center center/cover no-repeat;padding:160px 5%;}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-container{position:relative;z-index:9;max-width:1312px;margin:auto}}
+@scope (.connect-instantly-to-chatgpt-root){h1{margin:0 0 16px;color:white;text-align:center;font-size:40px;line-height:48px;font-weight:600;letter-spacing:-1.5px}}
+@scope (.connect-instantly-to-chatgpt-root){.description{max-width:800px;width:100%;margin:0 auto;color:white;text-align:center;font-size:16px;line-height:24px}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-card{display:flex;flex-direction:column;gap:36px;width:100%;max-width:480px;margin:24px auto 0;padding:32px;background:white;border-radius:24px}}
+@scope (.connect-instantly-to-chatgpt-root){.tools{display:flex;background:#ededef;border-radius:48px;padding:4px}}
+@scope (.connect-instantly-to-chatgpt-root){.tool{appearance:none;border:0;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:60px;background:transparent;color:inherit;font:700 14px/21px Averta,Arial,sans-serif;white-space:nowrap;flex-shrink:0}}
+@scope (.connect-instantly-to-chatgpt-root){.selected{background:white;color:black;cursor:default}}
+@scope (.connect-instantly-to-chatgpt-root){.unavailable{cursor:not-allowed}}
+@scope (.connect-instantly-to-chatgpt-root){.tool-icon{display:block;width:42px;height:42px;border:1px solid #ededef;background:white;border-radius:8px;padding:8px;font-size:16px;font-weight:400;line-height:24px}}
+@scope (.connect-instantly-to-chatgpt-root){.tool-icon img{display:inline-block;width:100%;height:100%;vertical-align:middle}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-button{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:100px;background:black;color:white;text-decoration:none;padding:16px 32px;font-size:16px;font-weight:600;line-height:24px}}
+@scope (.connect-instantly-to-chatgpt-root){.button-fill{position:absolute;bottom:0;left:0;right:0;height:0;background:#4580f7;border-radius:80% 80% 0 0;transition:height .3s cubic-bezier(.215,.61,.355,1)}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-button:hover .button-fill{height:150%}}
+@scope (.connect-instantly-to-chatgpt-root){.button-label{position:relative}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-button:focus-visible{outline:3px solid #4580f7;outline-offset:4px}}
+@media(max-width:991px){
+@scope (.connect-instantly-to-chatgpt-root){.connect-section{padding-top:96px;padding-bottom:96px}}}
+@media(max-width:767px){
+@scope (.connect-instantly-to-chatgpt-root){h1{font-size:32px;line-height:38.4px;letter-spacing:-1px}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-section{padding:64px 5%}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-card{padding:24px;gap:28px}}
+@scope (.connect-instantly-to-chatgpt-root){.tool{padding:10px 8px;font-size:12px}}
+@scope (.connect-instantly-to-chatgpt-root){.tool-icon{width:36px;height:36px;padding:6px}}
+@scope (.connect-instantly-to-chatgpt-root){.tools{justify-content:center}}}
+@media(max-width:420px){
+@scope (.connect-instantly-to-chatgpt-root){main{padding:0 8px}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-card{padding:20px 14px}}
+@scope (.connect-instantly-to-chatgpt-root){.tool{gap:5px;padding:8px 5px}}
+@scope (.connect-instantly-to-chatgpt-root){.tool-icon{width:30px;height:30px;padding:5px}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-button{padding:16px 12px}}}
+@scope (.connect-instantly-to-chatgpt-root){
+
+:scope{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}}
+@scope (.connect-instantly-to-chatgpt-root){h1,.button-label{text-transform:capitalize}}
+@scope (.connect-instantly-to-chatgpt-root){.background-art{position:absolute;inset:0;z-index:4;width:100%;height:100%;object-fit:cover;pointer-events:none}}
+@media(min-width:1920px){
+@scope (.connect-instantly-to-chatgpt-root){.background-art{width:80%;margin:auto}}}
+@media(max-width:991px){
+@scope (.connect-instantly-to-chatgpt-root){.connect-section{padding-top:128px;padding-bottom:128px}}
+@scope (.connect-instantly-to-chatgpt-root){h1{font-size:36px;line-height:43.2px}}}
+@media(max-width:767px){
+@scope (.connect-instantly-to-chatgpt-root){.connect-section{padding-top:64px;padding-bottom:64px}}
+@scope (.connect-instantly-to-chatgpt-root){h1{font-size:32px;line-height:38.4px;letter-spacing:-1.5px}}
+@scope (.connect-instantly-to-chatgpt-root){.description{font-size:14px;line-height:21px}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-card{padding:16px;gap:16px}}
+@scope (.connect-instantly-to-chatgpt-root){.tool{font-size:14px;gap:8px;padding:10px 16px}}
+@scope (.connect-instantly-to-chatgpt-root){.tool-icon{width:32px;height:32px;padding:8px;display:flex}}
+@scope (.connect-instantly-to-chatgpt-root){.tool-icon img{display:block}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-button{padding:10px 20px}}
+@scope (.connect-instantly-to-chatgpt-root){.button-label{font-size:14px;line-height:21px}}}
+@media(max-width:479px){
+@scope (.connect-instantly-to-chatgpt-root){main{padding:0 16px}}
+@scope (.connect-instantly-to-chatgpt-root){.connect-card{padding:16px 8px}}
+@scope (.connect-instantly-to-chatgpt-root){.tools{flex-direction:column;border-radius:8px}}
+@scope (.connect-instantly-to-chatgpt-root){.tool{padding:10px 4px}}
+@scope (.connect-instantly-to-chatgpt-root){.background-art{display:none}}}
+@media(max-width:991px){
+@scope (.connect-instantly-to-chatgpt-root){.connect-button{background:#14171f}}}
+:where(.connect-instantly-to-chatgpt-root) :where(ol, ul, menu) { list-style: revert; margin: revert; padding: revert; }
+:where(.connect-instantly-to-chatgpt-root) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; margin: revert; }
+:where(.connect-instantly-to-chatgpt-root) :where(p, blockquote, figure, dl, dd) { margin: revert; }
+:where(.connect-instantly-to-chatgpt-root) :where(img, video, svg) { max-width: revert; }

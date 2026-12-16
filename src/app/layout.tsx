@@ -1,8 +1,7 @@
 import { GoogleTagManager } from "@next/third-parties/google"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Geist_Mono, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google"
 import SiteShell from "@/components/site-shell"
-import SmoothScroll from "@/components/smooth-scroll"
 import "./globals.css"
 import "./portfolio.css"
 
@@ -27,6 +26,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   display: "swap",
 })
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfd" },
+    { media: "(prefers-color-scheme: dark)", color: "#101113" },
+  ],
+}
 
 export const metadata: Metadata = {
   title: "Ahmad Zakiy",
@@ -56,7 +65,6 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_GTM_ID && (
           <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
         )}
-        <SmoothScroll />
         <ThemeProvider defaultTheme="system" storageKey="website-theme">
           <SiteShell>{children}</SiteShell>
         </ThemeProvider>

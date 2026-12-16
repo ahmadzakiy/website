@@ -1,7 +1,6 @@
 "use client"
 
 import { Menu, X } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
@@ -51,21 +50,12 @@ export default function Navbar() {
       </a>
       <div className="site-header-inner">
         <Link
-          aria-label="Ahmad Zakiy, home"
+          aria-label="Zakiy’s Website, home"
           className="site-brand"
           href="/"
           onClick={() => setMenuOpen(false)}
         >
-          <Image
-            alt=""
-            className="site-avatar"
-            height={32}
-            priority
-            src="/zakiy.png"
-            unoptimized
-            width={32}
-          />
-          <span className="site-brand-name">Ahmad Zakiy</span>
+          <span className="site-brand-name">Zakiy’s Website</span>
         </Link>
         <nav aria-label="Main navigation" className="site-navigation">
           <button

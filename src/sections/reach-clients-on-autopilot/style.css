@@ -1,0 +1,62 @@
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/3875ab78c7939c1e0fd75f5eaa6efb539880ade2c83b2799a158f7c07df07948/assets/averta-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/3875ab78c7939c1e0fd75f5eaa6efb539880ade2c83b2799a158f7c07df07948/assets/averta-semibold.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+@scope (.reach-clients-on-autopilot-root){
+*{box-sizing:border-box}}
+@scope (.reach-clients-on-autopilot-root){
+:scope,:scope,:scope{margin:0;min-height:100%;width:100%}}
+@scope (.reach-clients-on-autopilot-root){
+:scope{background:#fbfbfc;color:#000;font-family:Averta,Arial,sans-serif;-webkit-font-smoothing:antialiased}}
+@scope (.reach-clients-on-autopilot-root){
+.autopilot{padding:128px 5% 67px;min-height:896px}}
+@scope (.reach-clients-on-autopilot-root){
+.section-content{max-width:1040px;margin:0 auto}}
+@scope (.reach-clients-on-autopilot-root){
+.section-heading{max-width:880px;margin:0 auto;text-align:center}}
+@scope (.reach-clients-on-autopilot-root){
+h1{font-size:40px;font-weight:600;line-height:44px;letter-spacing:-2px;margin:0}}
+@scope (.reach-clients-on-autopilot-root){
+.section-heading>p{font-size:16px;line-height:24px;color:#6d727e;margin:16px 0 24px;font-weight:400}}
+@scope (.reach-clients-on-autopilot-root){
+.start-button{display:inline-flex;position:relative;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;border-radius:100px;background:#000;color:#fff;padding:10px 20px;font-size:14px;font-weight:600;line-height:21px;text-decoration:none;vertical-align:top}}
+@scope (.reach-clients-on-autopilot-root){
+.button-fill{position:absolute;inset:auto 0 0;width:100%;height:0%;background:#4580f7;border-radius:80% 80% 0 0;transition:height .3s ease;z-index:-1}}
+@scope (.reach-clients-on-autopilot-root){
+.start-button:hover .button-fill,.start-button:focus-visible .button-fill{height:150%}}
+@scope (.reach-clients-on-autopilot-root){
+.start-button:focus-visible{outline:3px solid #91b8ff;outline-offset:4px}}
+@scope (.reach-clients-on-autopilot-root){
+.button-label{position:relative}}
+@scope (.reach-clients-on-autopilot-root){
+.lead-graphic{width:100%;height:480px;margin-top:48px;display:flex;align-items:center;justify-content:center;padding:0 80px;border-radius:24px;overflow:hidden;background:url('https://assets.21st.dev/42nd/studio/3875ab78c7939c1e0fd75f5eaa6efb539880ade2c83b2799a158f7c07df07948/assets/blue-gradient.avif') no-repeat 50% 100% / cover}}
+@scope (.reach-clients-on-autopilot-root){
+.graphic-composition{width:70%;height:100%;display:flex;align-items:center;justify-content:flex-end;position:relative}}
+@scope (.reach-clients-on-autopilot-root){
+.filters-image{position:absolute;z-index:1;width:29.2647%;height:auto;top:0;bottom:10%;left:0;margin:auto 0;border-radius:19.2px}}
+@scope (.reach-clients-on-autopilot-root){
+.search-image-wrap{width:75.4412%;position:relative}}
+@scope (.reach-clients-on-autopilot-root){
+.search-image{display:block;width:100%;height:auto;margin-top:10%}}
+@scope (.reach-clients-on-autopilot-root){
+.filters-image,.search-image{box-shadow:0 2.55px 4.34px #00000005,0 11.23px 8.98px #00000008,0 27.57px 17.92px #0000000a,0 53.09px 35.12px #0000000a,0 89.34px 64.58px #0000000d,0 137.84px 110.27px #00000012}}
+@media(max-width:991px){
+@scope (.reach-clients-on-autopilot-root){.autopilot{padding-top:80px;min-height:0}}
+@scope (.reach-clients-on-autopilot-root){.lead-graphic{padding:0 48px;height:400px}}
+@scope (.reach-clients-on-autopilot-root){.graphic-composition{width:100%}}}
+@media(max-width:600px){
+@scope (.reach-clients-on-autopilot-root){
+.autopilot{padding:80px 5% 64px}}
+@scope (.reach-clients-on-autopilot-root){
+.section-heading h1{font-size:28px;line-height:35.84px;letter-spacing:-2px}}
+@scope (.reach-clients-on-autopilot-root){
+.section-heading>p{font-size:14px;line-height:21px;margin:8px 0 16px}}
+@scope (.reach-clients-on-autopilot-root){
+.lead-graphic{margin-top:40px;height:auto;padding:40px 24px;border-radius:20px}}
+@scope (.reach-clients-on-autopilot-root){
+.graphic-composition{height:auto}}
+@scope (.reach-clients-on-autopilot-root){
+.filters-image{border-radius:8px}}
+}
+:where(.reach-clients-on-autopilot-root) :where(ol, ul, menu) { list-style: revert; margin: revert; padding: revert; }
+:where(.reach-clients-on-autopilot-root) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; margin: revert; }
+:where(.reach-clients-on-autopilot-root) :where(p, blockquote, figure, dl, dd) { margin: revert; }
+:where(.reach-clients-on-autopilot-root) :where(img, video, svg) { max-width: revert; }

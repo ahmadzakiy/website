@@ -1,0 +1,51 @@
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/f0fdad983d38d362649b6745985f29dea91f72ff56ed4ced2c48aa2a71ab3005/assets/averta-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/f0fdad983d38d362649b6745985f29dea91f72ff56ed4ced2c48aa2a71ab3005/assets/averta-semibold.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+@scope (.connect-your-tools-root){
+*{box-sizing:border-box}}
+@scope (.connect-your-tools-root){
+:scope{-webkit-font-smoothing:antialiased;margin:0;background:#fbfbfc;color:#6d727e;font-family:Averta,Arial,sans-serif;font-size:16px;line-height:24px}}
+@scope (.connect-your-tools-root){
+.connect-section{padding:61px 24px 20px}}
+@scope (.connect-your-tools-root){
+.connect-content{width:100%;max-width:1040px;margin:0 auto;display:flow-root}}
+@scope (.connect-your-tools-root){
+.connect-header{margin:0 80px;display:flex;flex-direction:column;align-items:center;text-align:center}}
+@scope (.connect-your-tools-root){
+h1{color:#000;font-size:40px;font-weight:600;line-height:44px;letter-spacing:-2px;margin:0}}
+@scope (.connect-your-tools-root){
+.connect-header>p{margin:16px 0 24px;width:100%;font-size:16px;line-height:24px}}
+@scope (.connect-your-tools-root){
+.start-button{position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;isolation:isolate;border-radius:100px;padding:10px 20px;background:#000;color:white;text-decoration:none;font-size:14px;font-weight:600;line-height:21px;cursor:pointer}}
+@scope (.connect-your-tools-root){
+.button-fill{position:absolute;inset:auto 0 0;width:100%;height:0%;border-radius:80% 80% 0 0;background:#4580f7;transition:height 300ms ease}}
+@scope (.connect-your-tools-root){
+.button-label{position:relative;z-index:1}}
+@scope (.connect-your-tools-root){
+.start-button:hover .button-fill{height:150%}}
+@scope (.connect-your-tools-root){
+.start-button:focus-visible{outline:3px solid #4580f7;outline-offset:4px}}
+@scope (.connect-your-tools-root){
+.integration-panel{height:480px;margin:48px 0;padding:0 80px;border-radius:24px;background-image:url('https://assets.21st.dev/42nd/studio/f0fdad983d38d362649b6745985f29dea91f72ff56ed4ced2c48aa2a71ab3005/assets/gradient.webp');background-position:50% 50%;background-size:cover;display:flex;justify-content:center;align-items:center;overflow:hidden}}
+@scope (.connect-your-tools-root){
+.integration-art{width:65%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}
+@scope (.connect-your-tools-root){
+.integration-art img{display:block;width:100%;height:auto;margin-top:32px;user-select:none}}
+@media(max-width:991px){
+@scope (.connect-your-tools-root){.connect-content{max-width:1040px}}
+@scope (.connect-your-tools-root){.connect-header{margin:0 40px}}
+@scope (.connect-your-tools-root){.integration-panel{padding:0 40px}}
+@scope (.connect-your-tools-root){.integration-art{width:80%}}}
+@media(max-width:767px){
+@scope (.connect-your-tools-root){.connect-section{padding:48px 20px 20px}}
+@scope (.connect-your-tools-root){.connect-header{margin:0}}
+@scope (.connect-your-tools-root){h1{font-size:32px;line-height:36px;letter-spacing:-1.3px}}
+@scope (.connect-your-tools-root){.integration-panel{height:360px;padding:0 24px;margin-top:32px}}
+@scope (.connect-your-tools-root){.integration-art{width:100%;max-width:450px}}
+@scope (.connect-your-tools-root){.integration-art img{margin-top:16px}}}
+@media(max-width:479px){
+@scope (.connect-your-tools-root){.integration-panel{height:280px;padding:0 16px;border-radius:20px}}
+@scope (.connect-your-tools-root){.connect-header>p{font-size:15px}}}
+:where(.connect-your-tools-root) :where(ol, ul, menu) { list-style: revert; margin: revert; padding: revert; }
+:where(.connect-your-tools-root) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; margin: revert; }
+:where(.connect-your-tools-root) :where(p, blockquote, figure, dl, dd) { margin: revert; }
+:where(.connect-your-tools-root) :where(img, video, svg) { max-width: revert; }

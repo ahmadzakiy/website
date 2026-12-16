@@ -1,0 +1,68 @@
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/cb6b4726279b6c076cd93c0900fcf16b9b575e9549e9a55d545096c10312017a/assets/averta-regular.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/cb6b4726279b6c076cd93c0900fcf16b9b575e9549e9a55d545096c10312017a/assets/averta-semibold.woff') format('woff');font-style:normal;font-weight:600;font-display:swap}
+@scope (.optimized-for-revenue-root){
+*{box-sizing:border-box}}
+@scope (.optimized-for-revenue-root){:scope{margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:Averta,Arial,sans-serif;color:#6d727e;background:#fbfbfc}}
+@scope (.optimized-for-revenue-root){h2,p{margin:0}}
+@scope (.optimized-for-revenue-root){
+.revenue-section{padding:60px 5% 128px;min-height:889px}}
+@scope (.optimized-for-revenue-root){
+.revenue-content{width:100%;max-width:1040px;margin:0 auto}}
+@scope (.optimized-for-revenue-root){
+.revenue-header{max-width:880px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}}
+@scope (.optimized-for-revenue-root){
+h2{color:#000;font-size:40px;line-height:44px;font-weight:600;letter-spacing:-2px}}
+@scope (.optimized-for-revenue-root){
+.revenue-header>p{font-size:16px;line-height:24px;font-weight:400;margin-top:16px;width:100%}}
+@scope (.optimized-for-revenue-root){
+.start-button{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:100px;padding:10px 20px;margin-top:24px;background:#000;color:white;text-decoration:none;font-size:14px;font-weight:600;line-height:21px;isolation:isolate}}
+@scope (.optimized-for-revenue-root){
+.button-fill{position:absolute;inset:auto 0 0;height:0;background:#4580f7;border-radius:80% 80% 0 0;transition:height 300ms ease}}
+@scope (.optimized-for-revenue-root){
+.start-button:hover .button-fill,.start-button:focus-visible .button-fill{height:150%}}
+@scope (.optimized-for-revenue-root){
+.button-label{position:relative}}
+@scope (.optimized-for-revenue-root){
+.start-button:focus-visible{outline:2px solid #4580f7;outline-offset:4px}}
+@scope (.optimized-for-revenue-root){
+.revenue-graphic{height:480px;margin-top:48px;border-radius:24px;background:url('https://assets.21st.dev/42nd/studio/cb6b4726279b6c076cd93c0900fcf16b9b575e9549e9a55d545096c10312017a/assets/background.webp') center/cover;display:flex;justify-content:center;align-items:center;position:relative;overflow:hidden;padding:0 7.69231%}}
+@scope (.optimized-for-revenue-root){
+.dashboard-layers{width:65%;height:60%;margin-top:6%;position:relative;display:flex;justify-content:space-between;align-items:center}}
+@scope (.optimized-for-revenue-root){
+.dashboard-layers img{display:block;max-width:100%;height:auto}}
+@scope (.optimized-for-revenue-root){
+.glass{position:absolute;width:85.4412%;top:3%;right:5.88235%}}
+@scope (.optimized-for-revenue-root){
+.result{position:relative;width:57.9412%;margin-top:-5%;margin-bottom:auto;border-radius:12px}}
+@scope (.optimized-for-revenue-root){
+.recommendations{position:relative;width:51.4706%;margin-top:7%;margin-bottom:auto;margin-left:-8%;border-radius:12px}}
+@scope (.optimized-for-revenue-root){
+.metrics{position:absolute;bottom:17%;left:1%;width:43.0882%;display:flex;justify-content:space-between}}
+@scope (.optimized-for-revenue-root){
+.metrics img{width:30.5427%;border-radius:12px}}
+@scope (.optimized-for-revenue-root){
+.card-shadow{box-shadow:0 2.55px 4.34px #00000005,0 11.23px 8.98px #00000008,0 27.57px 17.92px #0000000a,0 53.09px 35.12px #0000000a,0 89.34px 64.58px #0000000d,0 137.84px 110.27px #00000012}}
+@media(max-width:767px){
+@scope (.optimized-for-revenue-root){.revenue-section{padding:48px 5% 64px;min-height:100vh}}
+@scope (.optimized-for-revenue-root){h2{font-size:32px;line-height:36px;letter-spacing:-1.4px}}
+@scope (.optimized-for-revenue-root){.revenue-header>p br{display:none}}
+@scope (.optimized-for-revenue-root){.revenue-graphic{height:auto;min-height:280px;padding:64px 7.69231%;margin-top:32px}}
+@scope (.optimized-for-revenue-root){.dashboard-layers{width:100%;height:auto;aspect-ratio:1.986;margin-top:6%}}
+@scope (.optimized-for-revenue-root){.metrics{bottom:7%}}}
+@media(max-width:479px){
+@scope (.optimized-for-revenue-root){h2{font-size:28px;line-height:34px}}
+@scope (.optimized-for-revenue-root){.revenue-graphic{padding:40px 24px;min-height:230px;border-radius:20px}}
+@scope (.optimized-for-revenue-root){.result,.recommendations{border-radius:8px}}
+@scope (.optimized-for-revenue-root){.metrics img{border-radius:4px}}}
+@media(max-width:767px){
+@scope (.optimized-for-revenue-root){h2{line-height:1.28;letter-spacing:-2px}}
+@scope (.optimized-for-revenue-root){.revenue-header>p{font-size:14px;line-height:21px;margin-top:8px}}
+@scope (.optimized-for-revenue-root){.revenue-header>p br{display:inline}}
+@scope (.optimized-for-revenue-root){.start-button{margin-top:16px}}
+@scope (.optimized-for-revenue-root){.revenue-graphic{margin-top:40px;min-height:0}}
+@scope (.optimized-for-revenue-root){.dashboard-layers{aspect-ratio:auto}}
+@scope (.optimized-for-revenue-root){.metrics{bottom:7%}}}
+:where(.optimized-for-revenue-root) :where(ol, ul, menu) { list-style: revert; margin: revert; padding: revert; }
+:where(.optimized-for-revenue-root) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; margin: revert; }
+:where(.optimized-for-revenue-root) :where(p, blockquote, figure, dl, dd) { margin: revert; }
+:where(.optimized-for-revenue-root) :where(img, video, svg) { max-width: revert; }
