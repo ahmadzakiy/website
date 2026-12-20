@@ -3,7 +3,7 @@
 import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useRef, useState } from "react"
+import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react"
 import { DarkModeToggle } from "./dark-mode-toggle"
 
 const navigation = [
@@ -12,11 +12,39 @@ const navigation = [
   { href: "/links", label: "Contact" },
 ]
 
+const AURORA_CENTER = 0.5
+const AURORA_X_RANGE = 220
+const AURORA_Y_RANGE = 72
+
 export default function Navbar() {
   const pathname = usePathname()
+  const onHome = pathname === "/"
   const [menuOpen, setMenuOpen] = useState(false)
   const header = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
+
+  const handleAuroraMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!onHome || event.pointerType === "touch") {
+      return
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return
+    }
+    const element = event.currentTarget
+    const rect = element.getBoundingClientRect()
+    if (rect.width === 0 || rect.height === 0) {
+      return
+    }
+    const x = (event.clientX - rect.left) / rect.width - AURORA_CENTER
+    const y = (event.clientY - rect.top) / rect.height - AURORA_CENTER
+    element.style.setProperty("--nav-aurora-x", `${(x * AURORA_X_RANGE).toFixed(1)}px`)
+    element.style.setProperty("--nav-aurora-y", `${(y * AURORA_Y_RANGE).toFixed(1)}px`)
+  }
+
+  const handleAuroraLeave = (event: ReactPointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.removeProperty("--nav-aurora-x")
+    event.currentTarget.style.removeProperty("--nav-aurora-y")
+  }
 
   useEffect(() => {
     if (!menuOpen) {
@@ -44,11 +72,15 @@ export default function Navbar() {
   }, [menuOpen])
 
   return (
-    <header className="site-header" ref={header}>
+    <header className="site-header" data-home={onHome ? "" : undefined} ref={header}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <div className="site-header-inner">
+      <div
+        className="site-header-inner"
+        onPointerLeave={handleAuroraLeave}
+        onPointerMove={handleAuroraMove}
+      >
         <Link
           aria-label="Zakiy’s Website, home"
           className="site-brand"
