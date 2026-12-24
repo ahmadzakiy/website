@@ -14,6 +14,8 @@ const EMPHASIS_SELECTOR =
   /\.site-navigation a[^,]*(?:\[aria-current|:hover)|\.work-card[^,]*:hover[^,]*/
 const UNDERLINE_PROP =
   /^(?:text-decoration(?:-line)?|border-bottom(?:-.+)?|border-block-end(?:-.+)?)$/
+const LATE_MOVING_PROP =
+  /^(?:clip-path|(?:-webkit-)?mask.*|inset.*|top|right|bottom|left|width|height|margin.*|padding.*)$/
 const CSS_COLOR = /#[\da-f]{3,8}\b|rgba?\([^)]*\)/gi
 const BUTTON_TAG = /<button/i
 const HEX_PAIR = /../g
@@ -123,6 +125,28 @@ test("every scroll-driven animation is switched off under reduced motion", () =>
   )
   const missing = animated.flatMap((rule) => rule.selectors).filter((name) => !stopped.has(name))
   assert.deepEqual(missing, [])
+})
+
+// Scrolling runs on the compositor. Edges moved by any other property update a
+// frame or more late and visibly shake. 2026-12-24: "aurora background feel shaking"
+test("scroll-driven animations only move things with transform", () => {
+  const names = new Set(
+    rulesIn(portfolio)
+      .map(declarations)
+      .filter((found) => found.some(({ prop }) => prop === "animation-timeline"))
+      .flatMap((found) => found.filter(({ prop }) => prop === "animation"))
+      .flatMap(({ value }) => value.split(",").map((animation) => animation.trim().split(" ")[0])),
+  )
+  const offenders: string[] = []
+  portfolio.walkAtRules("keyframes", (keyframes) => {
+    if (names.has(keyframes.params)) {
+      keyframes.walkDecls(LATE_MOVING_PROP, ({ prop }) => {
+        offenders.push(`${keyframes.params} → ${prop}`)
+      })
+    }
+  })
+  assert.ok(names.size > 0, "no scroll-driven animations found")
+  assert.deepEqual(offenders, [])
 })
 
 // A CSS filter over the animated canvas re-renders every frame while scrolling.

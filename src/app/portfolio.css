@@ -125,9 +125,8 @@
   background-image: url("/images/hero-gradient-dark.jpg");
 }
 
-/* On the homepage the navbar turns into frosted hero gradient once the hero
-   panel scrolls up behind it. The veil is tinted with the page color, so it
-   only reads over the gradient — never over the plain page background. */
+/* On the homepage the navbar is the top of the aurora. It frosts as soon as the
+   page scrolls, before the hero text reaches it, so the links stay readable. */
 .site-header[data-home] .site-header-inner::after {
   content: "";
   position: absolute;
@@ -137,9 +136,6 @@
   background: color-mix(in srgb, var(--page) 24%, transparent);
   -webkit-backdrop-filter: blur(34px) saturate(130%);
   backdrop-filter: blur(34px) saturate(130%);
-  /* Paint the page color around the top half of the pill so the hero gradient
-     takes on the navbar's rounded top corners instead of a straight edge. */
-  box-shadow: 0 -100vmax 0 calc(100vmax - 1.375rem) var(--page);
   opacity: 0;
   pointer-events: none;
 }
@@ -184,6 +180,11 @@
   color: var(--muted);
 }
 
+/* Muted text is too faint over the aurora. */
+.site-header[data-home] .site-navigation a {
+  color: var(--ink);
+}
+
 .site-navigation a[aria-current="page"] {
   background: var(--surface);
   color: var(--ink);
@@ -218,30 +219,82 @@
 }
 
 
+/* As the page scrolls, the aurora narrows to the navbar's box, docks there, and
+   shrinks into it while the rest of the hero scrolls away. The edges are two
+   page-colored frames, each a box whose oversized shadow hides everything
+   outside it, big enough that only its near side and top edge are ever in view.
+   They move with transforms so the compositor keeps them locked to the scroll
+   position; an animated clip-path trails it and shakes. */
 .home-hero {
+  --hero-top: 5.75rem;
+  --hero-radius: 1.375rem;
   position: relative;
   isolation: isolate;
+  overflow: clip;
   text-align: center;
   margin-block-end: clamp(2.5rem, 6vw, 4.5rem);
-  clip-path: inset(5.75rem max(calc(1.5rem + 1px), calc(50% - 35rem + 1px)) 0 max(calc(1.5rem + 1px), calc(50% - 35rem + 1px)) round 1.5rem);
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18%), rgb(0 0 0 / 0.75) calc(100% - 13%), rgb(0 0 0 / 0.42) calc(100% - 8%), rgb(0 0 0 / 0.15) calc(100% - 4%), transparent calc(100% - 1%));
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 18%), rgb(0 0 0 / 0.75) calc(100% - 13%), rgb(0 0 0 / 0.42) calc(100% - 8%), rgb(0 0 0 / 0.15) calc(100% - 4%), transparent calc(100% - 1%));
+}
+
+/* The extra pixel is the navbar's border, so the frame meets its inner edge. */
+.home-hero::before,
+.home-hero::after {
+  --hero-inset: calc(max(1.5rem, 50% - 35rem) + 1px);
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: var(--hero-top);
+  bottom: calc(-1 * var(--hero-radius));
+  width: 200%;
+  border-radius: var(--hero-radius);
+  box-shadow: 0 0 0 150vmax var(--page);
+  pointer-events: none;
+}
+
+.home-hero::before {
+  left: var(--hero-inset);
+}
+
+.home-hero::after {
+  right: var(--hero-inset);
 }
 
 @supports (animation-timeline: scroll()) {
   .home-hero {
-    clip-path: inset(0 0 0 0 round 0);
-    animation: home-hero-scroll-round linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0px 320px;
+    --hero-top: calc(1rem + 1px);
+    --hero-start-x: calc(max(1.5rem, 50vw - 35rem) + 1px + var(--hero-radius));
+    --hero-start-y: calc(-1 * (var(--hero-top) + var(--hero-radius)));
   }
 
-  @keyframes home-hero-scroll-round {
+  .home-hero::before,
+  .home-hero::after {
+    bottom: calc(var(--hero-start-y) - var(--hero-radius));
+    translate: var(--hero-start-x) var(--hero-start-y);
+    /* Without a duration, Chrome finishes paired scroll animations at once. */
+    animation: home-hero-narrow 1ms linear both, home-hero-dock 1ms linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 320px, 0px 200lvh;
+  }
+
+  .home-hero::before {
+    --hero-start-x: calc(-1 * (max(1.5rem, 50vw - 35rem) + 1px + var(--hero-radius)));
+  }
+
+  @keyframes home-hero-narrow {
     from {
-      clip-path: inset(0 0 0 0 round 0);
+      translate: var(--hero-start-x) var(--hero-start-y);
     }
     to {
-      clip-path: inset(calc(320px + 5.75rem) max(calc(1.5rem + 1px), calc(50% - 35rem + 1px)) 0 max(calc(1.5rem + 1px), calc(50% - 35rem + 1px)) round 1.5rem);
+      translate: 0 0;
+    }
+  }
+
+  /* Travels exactly as far as the page scrolls, which holds the top edge still. */
+  @keyframes home-hero-dock {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(200lvh);
     }
   }
 
@@ -252,7 +305,7 @@
   }
 
   .site-header[data-home] .site-header-inner::before {
-    animation-range: 90svh 100svh;
+    animation-range: calc(82svh - 5rem) calc(100svh - 5rem);
   }
 
   @keyframes navbar-gradient-in {
@@ -267,7 +320,7 @@
   .site-header[data-home] .site-header-inner {
     animation: navbar-hero-chrome-out linear both;
     animation-timeline: scroll(root block);
-    animation-range: 280px 340px;
+    animation-range: 200px 320px;
   }
 
   @keyframes navbar-hero-chrome-out {
@@ -280,7 +333,7 @@
   .site-header[data-home] .site-header-inner::after {
     animation: navbar-hero-glass-in linear both;
     animation-timeline: scroll(root block);
-    animation-range: 280px 340px;
+    animation-range: 0px 100px;
   }
 
   @keyframes navbar-hero-glass-in {
@@ -312,6 +365,18 @@
 
 .dark .home-hero-aurora {
   background: #262628;
+}
+
+/* Fades the panel into the page. A mask would have to be reapplied to every
+   frame of the live canvas. */
+.home-hero-aurora::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 18%;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--page) 25%, transparent) 28%, color-mix(in srgb, var(--page) 58%, transparent) 56%, color-mix(in srgb, var(--page) 85%, transparent) 78%, var(--page) 94%);
+  pointer-events: none;
 }
 
 .aurora-background__visual {
@@ -1124,25 +1189,29 @@
   }
 
   .home-hero {
-    padding-block: 0;
-    clip-path: inset(5.375rem calc(1.25rem + 1px) 0 calc(1.25rem + 1px) round 1.25rem);
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16%), rgb(0 0 0 / 0.6) calc(100% - 10%), rgb(0 0 0 / 0.25) calc(100% - 5%), transparent calc(100% - 3%));
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 16%), rgb(0 0 0 / 0.6) calc(100% - 10%), rgb(0 0 0 / 0.25) calc(100% - 5%), transparent calc(100% - 3%));
+    --hero-top: 5.375rem;
+    --hero-radius: 1.25rem;
+  }
+
+  .home-hero::before,
+  .home-hero::after {
+    --hero-inset: calc(1.25rem + 1px);
   }
 
   @supports (animation-timeline: scroll()) {
     .home-hero {
-      clip-path: inset(0 0 0 0 round 0);
+      --hero-top: calc(0.625rem + env(safe-area-inset-top, 0px) + 1px);
+      --hero-start-x: calc(1.25rem + 1px + var(--hero-radius));
     }
 
-    @keyframes home-hero-scroll-round {
-      from {
-        clip-path: inset(0 0 0 0 round 0);
-      }
-      to {
-        clip-path: inset(calc(320px + 5.375rem) calc(1.25rem + 1px) 0 calc(1.25rem + 1px) round 1.25rem);
-      }
+    .home-hero::before {
+      --hero-start-x: calc(-1 * (1.25rem + 1px + var(--hero-radius)));
     }
+  }
+
+  .home-hero-aurora::after {
+    height: 16%;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--page) 40%, transparent) 38%, color-mix(in srgb, var(--page) 75%, transparent) 69%, var(--page) 81%);
   }
 
   .site-header-inner::before {
@@ -1334,7 +1403,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-hero {
+  .home-hero::before,
+  .home-hero::after {
     animation: none;
   }
 
