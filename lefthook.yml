@@ -9,6 +9,10 @@ pre-commit:
       glob: "*.{js,ts,jsx,tsx,json,jsonc}"
       run: npx biome format --write {staged_files}
       stage_fixed: true
+    typecheck:
+      run: pnpm typecheck
+    test:
+      run: pnpm test
 
 # EXAMPLE USAGE:
 #

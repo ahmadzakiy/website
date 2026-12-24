@@ -15,8 +15,8 @@ Edit `.env.local` and add your credentials:
 NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
 
-# Google Analytics (optional)
-NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
+# Google Tag Manager (optional)
+NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
 ```
 
 Then, run the development server:
@@ -42,45 +42,17 @@ This project uses Supabase as the database for storing notes/links data. The dat
 2. Run the SQL commands from `supabase-setup.sql` in your Supabase SQL editor
 3. Copy your project URL and anon key to `.env.local`
 
-## Google Analytics Setup
+## Google Tag Manager
 
-This project includes Google Analytics integration for tracking website usage:
-
-1. Go to [Google Analytics](https://analytics.google.com/)
-2. Create a new property or use an existing one
-3. Get your Measurement ID (format: `G-XXXXXXXXXX`)
-4. Add it to your `.env.local` file as `NEXT_PUBLIC_GA_ID`
-
-The analytics will only be active in production builds to avoid tracking development data.
-
-## Project Architecture
-
-This project follows a specific architecture pattern:
-
-- **Framework**: Next.js 15 with App Router, React 19, TypeScript
-- **Styling**: Tailwind CSS v4 with custom design tokens
-- **Animation**: Motion (framer-motion v12) for smooth scroll-based animations
-- **Database**: Supabase for data storage
-- **Linting**: Biome with Ultracite rules
-
-### Component Organization
-
-```
-src/components/          # Core reusable components
-src/fancy/components/    # Experimental/creative components
-  background/            # Background effects
-  blocks/               # Layout blocks
-  text/                 # Text animations
-```
+Set `NEXT_PUBLIC_GTM_ID` to load the tag manager. Leave it empty to disable it. It loads in every environment where the variable is set, including development.
 
 ## Development
 
-This project uses:
+- `pnpm dev` starts the site on port 9000.
+- `pnpm check` lints, type-checks and tests. The same checks run before each commit through Lefthook, which installs its hooks during `pnpm install`.
+- `pnpm lint` and `pnpm format` fix what they can.
 
-- Port 9000 for development server
-- Biome for linting and formatting (`pnpm lint`, `pnpm format`)
-- Lefthook for git hooks
-- Custom theme system with localStorage persistence
+Project rules are listed in [AGENTS.md](AGENTS.md).
 
 ## Learn More
 
@@ -91,8 +63,6 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site runs on Cloudflare Workers through OpenNext. `pnpm cf:preview` builds and previews it locally; `pnpm cf:deploy` deploys it.

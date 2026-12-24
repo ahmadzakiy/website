@@ -1,0 +1,136 @@
+// Executable half of DESIGN.md. Each test name is the rule; the comment is the
+// owner's reason. Change a rule here only when the owner asks for it.
+import assert from "node:assert/strict"
+import { test } from "node:test"
+import type { AtRule } from "postcss"
+import { declarations, parseCss, read, rulesIn, sourceFiles, where } from "./helpers.ts"
+
+const SITE_CSS = ["src/app/globals.css", "src/app/portfolio.css"]
+const HERO = "src/components/ui/aurora-background.tsx"
+const LENIS_IMPORT = /["']lenis(?:\/[^"']*)?["']/
+const SCRAMBLE_IMPORT = /from\s+["'][^"']*scramble-[^"']*["']/
+const HERO_SELECTOR = /hero|aurora/
+const EMPHASIS_SELECTOR =
+  /\.site-navigation a[^,]*(?:\[aria-current|:hover)|\.work-card[^,]*:hover[^,]*/
+const UNDERLINE_PROP =
+  /^(?:text-decoration(?:-line)?|border-bottom(?:-.+)?|border-block-end(?:-.+)?)$/
+const CSS_COLOR = /#[\da-f]{3,8}\b|rgba?\([^)]*\)/gi
+const BUTTON_TAG = /<button/i
+const HEX_PAIR = /../g
+const NUMBER = /[\d.]+/g
+const MAX_CHROMA = 8
+
+const portfolio = parseCss("src/app/portfolio.css")
+
+function chroma(color: string) {
+  const hex = color.startsWith("#") ? color.slice(1) : null
+  const wide = hex && hex.length < 6 ? [...hex].map((digit) => digit + digit).join("") : hex
+  const channels = wide
+    ? (wide.match(HEX_PAIR) ?? []).slice(0, 3).map((pair) => Number.parseInt(pair, 16))
+    : (color.match(NUMBER) ?? []).slice(0, 3).map(Number)
+  return Math.max(...channels) - Math.min(...channels)
+}
+
+const inReducedMotion = (rule: { parent?: unknown }) => {
+  const parent = rule.parent as AtRule | undefined
+  return parent?.type === "atrule" && parent.params.includes("prefers-reduced-motion: reduce")
+}
+
+// Smoothing layers add input lag. 2026-12-16: "feel lag when scrolling, might be remove lenis smooth scroll"
+// Biome also blocks lenis imports, but it does not lint src/sections.
+test("scrolling is native: no Lenis anywhere", () => {
+  const pkg = JSON.parse(read("package.json"))
+  assert.ok(!("lenis" in { ...pkg.dependencies, ...pkg.devDependencies }), "lenis is a dependency")
+  const importers = sourceFiles("src", [".ts", ".tsx", ".js", ".jsx"]).filter((path) =>
+    LENIS_IMPORT.test(read(path)),
+  )
+  assert.deepEqual(importers, [])
+})
+
+test("smooth anchor glides only apply when motion is allowed", () => {
+  for (const path of SITE_CSS) {
+    parseCss(path).walkDecls("scroll-behavior", (declaration) => {
+      const media = declaration.parent?.parent as AtRule | undefined
+      assert.ok(
+        declaration.value !== "smooth" ||
+          media?.params?.includes("prefers-reduced-motion: no-preference"),
+        `${path}:${declaration.source?.start?.line} needs prefers-reduced-motion: no-preference`,
+      )
+    })
+  }
+})
+
+// 2026-11-18: "i like quiet" — keep attention on the content.
+test("no looping decorative animation in site CSS", () => {
+  const loops = SITE_CSS.flatMap((path) => rulesIn(parseCss(path))).filter((rule) =>
+    declarations(rule).some(
+      ({ prop, value }) => prop.startsWith("animation") && value.includes("infinite"),
+    ),
+  )
+  assert.deepEqual(loops.map(where), [])
+})
+
+test("text scrambling stays opt-in", () => {
+  const requested = ["src/components/jakarta-clock.tsx"]
+  const importers = sourceFiles("src", [".tsx"]).filter((path) => SCRAMBLE_IMPORT.test(read(path)))
+  assert.deepEqual(importers, requested)
+})
+
+// The control was visual clutter. 2026-12-15: "remove this button"
+test("the decorative hero background has no play/pause control", () => {
+  assert.doesNotMatch(read(HERO), BUTTON_TAG)
+})
+
+// 2026-12-15: "i like monochrome theme"
+test("hero and aurora colors are monochrome", () => {
+  const rules = rulesIn(portfolio).filter((rule) => HERO_SELECTOR.test(rule.selector))
+  assert.ok(rules.length > 0, "no hero rules found; update HERO_SELECTOR")
+  const saturated = rules.flatMap((rule) =>
+    declarations(rule)
+      .flatMap(({ value }) => value.match(CSS_COLOR) ?? [])
+      .filter((color) => chroma(color) > MAX_CHROMA)
+      .map((color) => `${where(rule)} → ${color}`),
+  )
+  assert.deepEqual(saturated, [])
+})
+
+// 2026-12-15: "i dont like active menu or link with border bottom"
+test("active navigation and card hovers never underline", () => {
+  const rules = rulesIn(portfolio).filter((rule) => EMPHASIS_SELECTOR.test(rule.selector))
+  assert.ok(
+    rules.some((rule) => rule.selector.includes("[aria-current")),
+    "active navigation rule not found; update EMPHASIS_SELECTOR",
+  )
+  const underlined = rules.filter((rule) =>
+    declarations(rule).some(({ prop, value }) => UNDERLINE_PROP.test(prop) && value !== "none"),
+  )
+  assert.deepEqual(underlined.map(where), [])
+})
+
+test("every scroll-driven animation is switched off under reduced motion", () => {
+  const all = rulesIn(portfolio)
+  const animated = all.filter((rule) =>
+    declarations(rule).some(({ prop }) => prop === "animation-timeline"),
+  )
+  assert.ok(animated.length > 0, "no scroll-driven animations found")
+  const stopped = new Set(
+    all
+      .filter(inReducedMotion)
+      .filter((rule) =>
+        declarations(rule).some(({ prop, value }) => prop === "animation" && value === "none"),
+      )
+      .flatMap((rule) => rule.selectors),
+  )
+  const missing = animated.flatMap((rule) => rule.selectors).filter((name) => !stopped.has(name))
+  assert.deepEqual(missing, [])
+})
+
+// A CSS filter over the animated canvas re-renders every frame while scrolling.
+test("the hero canvas has no CSS filter", () => {
+  const filtered = rulesIn(portfolio)
+    .filter((rule) => rule.selector.includes(".aurora-background__"))
+    .filter((rule) =>
+      declarations(rule).some(({ prop, value }) => prop === "filter" && value !== "none"),
+    )
+  assert.deepEqual(filtered.map(where), [])
+})

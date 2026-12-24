@@ -4,7 +4,7 @@ import type React from "react"
 import { useMemo, useRef } from "react"
 
 import { cn } from "@/lib/utils"
-import { useDimensions } from "../../../hooks/use-debounced-dimensions"
+import { useDimensions } from "@/hooks/use-debounced-dimensions"
 
 // Animation constants
 const POSITION_RANGE = 50 // Range for random positioning (%)

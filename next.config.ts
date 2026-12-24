@@ -10,4 +10,5 @@ export default nextConfig
 // See https://opennext.js.org/cloudflare/bindings#local-access-to-bindings.
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare"
 
+// biome-ignore lint/nursery/noFloatingPromises: OpenNext documents this as fire-and-forget.
 initOpenNextCloudflareForDev()

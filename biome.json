@@ -12,30 +12,50 @@
     "enabled": true,
     "rules": {
       "style": {
-        "noNonNullAssertion": "off",
         "useImportType": "error",
-        "noMagicNumbers": "warn"
+        "noMagicNumbers": "warn",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "framer-motion": "Import from \"motion/react\".",
+              "clsx": "Use cn() from \"@/lib/utils\".",
+              "tailwind-merge": "Use cn() from \"@/lib/utils\".",
+              "classnames": "Use cn() from \"@/lib/utils\"."
+            },
+            "patterns": [
+              {
+                "group": ["lenis", "lenis/**"],
+                "message": "Scrolling is native. See DESIGN.md."
+              },
+              {
+                "group": ["../**", "!**/package.json"],
+                "message": "Use the \"@/\" alias instead of parent-relative imports."
+              }
+            ]
+          }
+        }
       },
       "correctness": {
-        "useExhaustiveDependencies": "warn",
-        "noUnusedFunctionParameters": "warn"
-      },
-      "complexity": {
-        "noForEach": "off"
+        "useExhaustiveDependencies": "error",
+        "noUnusedFunctionParameters": "error"
       },
       "suspicious": {
-        "noExplicitAny": "warn",
-        "noArrayIndexKey": "warn",
-        "noConsole": "warn"
+        "noExplicitAny": "error",
+        "noArrayIndexKey": "error",
+        "noConsole": "error"
       },
       "performance": {
-        "noImgElement": "warn"
+        "noImgElement": "error",
+        "noAwaitInLoops": "error"
       },
       "nursery": {
-        "useImageSize": "warn"
+        "useImageSize": "error",
+        "noFloatingPromises": "error",
+        "noImportCycles": "error"
       },
       "a11y": {
-        "noSvgWithoutTitle": "warn",
+        "noSvgWithoutTitle": "error",
         "useButtonType": "error"
       }
     }
@@ -81,7 +101,7 @@
       "!**/coverage",
       "!**/.vercel",
       "!**/.turbo",
-      "!**/sections/**"
+      "!**/sections"
     ]
   },
   "vcs": {
@@ -89,5 +109,44 @@
     "clientKind": "git",
     "useIgnoreFile": true,
     "defaultBranch": "main"
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/lib/utils.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/hooks/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "filenameCases": ["kebab-case"],
+                "match": "use-(.+?)[.](.+)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["tests/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off",
+            "noMagicNumbers": "off"
+          }
+        }
+      }
+    }
+  ]
 }

@@ -7,6 +7,13 @@ export type Project = {
   thumbnail: string
 }
 
+// Curated entries are held to stricter shapes than the component accepts,
+// because the stress fixtures feed ProjectShowcase malformed values on purpose.
+type CuratedProject = Project & {
+  href: `https://${string}`
+  thumbnail: `/images/work/${string}.jpg`
+}
+
 export const projects: Project[] = [
   {
     id: "pixel",
@@ -43,4 +50,4 @@ export const projects: Project[] = [
       "Different models. One clear workspace for writing, thinking, and figuring things out.",
     href: "https://razzil.zakiy.dev/",
   },
-]
+] satisfies CuratedProject[]
