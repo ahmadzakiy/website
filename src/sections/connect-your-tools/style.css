@@ -1,5 +1,5 @@
-@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/f0fdad983d38d362649b6745985f29dea91f72ff56ed4ced2c48aa2a71ab3005/assets/averta-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/f0fdad983d38d362649b6745985f29dea91f72ff56ed4ced2c48aa2a71ab3005/assets/averta-semibold.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/f0fdad983d38d362649b6745985f29dea91f72ff56ed4ced2c48aa2a71ab3005/assets/averta-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:optional}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/f0fdad983d38d362649b6745985f29dea91f72ff56ed4ced2c48aa2a71ab3005/assets/averta-semibold.woff') format('woff');font-weight:600;font-style:normal;font-display:optional}
 @scope (.connect-your-tools-root){
 *{box-sizing:border-box}}
 @scope (.connect-your-tools-root){

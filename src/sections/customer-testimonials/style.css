@@ -1,5 +1,5 @@
-@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/6a18e8183e8641be804e41509a92c9a56a2be928f7621701a7bdd1f3238a9a4c/assets/averta-regular.woff') format('woff');font-weight:400;font-display:swap}
-@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/6a18e8183e8641be804e41509a92c9a56a2be928f7621701a7bdd1f3238a9a4c/assets/averta-semibold.woff') format('woff');font-weight:600;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/6a18e8183e8641be804e41509a92c9a56a2be928f7621701a7bdd1f3238a9a4c/assets/averta-regular.woff') format('woff');font-weight:400;font-display:optional}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/6a18e8183e8641be804e41509a92c9a56a2be928f7621701a7bdd1f3238a9a4c/assets/averta-semibold.woff') format('woff');font-weight:600;font-display:optional}
 @scope (.customer-testimonials-root){
 *{box-sizing:border-box}}
 @scope (.customer-testimonials-root){:scope{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;margin:0;background:#fbfbfc;color:#000;font-family:Averta,Arial,sans-serif;font-size:16px;line-height:24px}}
@@ -68,3 +68,11 @@
 :where(.customer-testimonials-root) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; margin: revert; }
 :where(.customer-testimonials-root) :where(p, blockquote, figure, dl, dd) { margin: revert; }
 :where(.customer-testimonials-root) :where(img, video, svg) { max-width: revert; }
+@scope (.customer-testimonials-root) {
+  .carousel { --per-view: 1.05; --gap: 8px; }
+  .track { gap: var(--gap); }
+  .card { width: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view)); }
+}
+@media (min-width: 540px) { @scope (.customer-testimonials-root) { .carousel { --per-view: 1.1; --gap: 16px; } } }
+@media (min-width: 768px) { @scope (.customer-testimonials-root) { .carousel { --per-view: 1.2; --gap: 20px; } } }
+@media (min-width: 991px) { @scope (.customer-testimonials-root) { .carousel { --per-view: 2.2; --gap: 32px; } } }

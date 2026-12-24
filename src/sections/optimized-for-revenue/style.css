@@ -1,5 +1,5 @@
-@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/cb6b4726279b6c076cd93c0900fcf16b9b575e9549e9a55d545096c10312017a/assets/averta-regular.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/cb6b4726279b6c076cd93c0900fcf16b9b575e9549e9a55d545096c10312017a/assets/averta-semibold.woff') format('woff');font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/cb6b4726279b6c076cd93c0900fcf16b9b575e9549e9a55d545096c10312017a/assets/averta-regular.woff') format('woff');font-style:normal;font-weight:400;font-display:optional}
+@font-face{font-family:Averta;src:url('https://assets.21st.dev/42nd/studio/cb6b4726279b6c076cd93c0900fcf16b9b575e9549e9a55d545096c10312017a/assets/averta-semibold.woff') format('woff');font-style:normal;font-weight:600;font-display:optional}
 @scope (.optimized-for-revenue-root){
 *{box-sizing:border-box}}
 @scope (.optimized-for-revenue-root){:scope{margin:0;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:Averta,Arial,sans-serif;color:#6d727e;background:#fbfbfc}}

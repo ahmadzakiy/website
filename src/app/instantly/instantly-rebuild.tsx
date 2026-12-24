@@ -1,6 +1,16 @@
 "use client"
 
-import dynamic from "next/dynamic"
+import AiWorkflows from "@/sections/ai-workflows/App.jsx"
+import AutomateYourOutreach from "@/sections/automate-your-outreach/App.jsx"
+import ConnectInstantlyToChatgpt from "@/sections/connect-instantly-to-chatgpt/App.jsx"
+import ConnectYourTools from "@/sections/connect-your-tools/App.jsx"
+import CustomerTestimonials from "@/sections/customer-testimonials/App.jsx"
+import FindClientsInstantly from "@/sections/find-clients-instantly/App.jsx"
+import Footer from "@/sections/footer/App.jsx"
+import GetStarted from "@/sections/get-started/App.jsx"
+import HeaderNavigation from "@/sections/header-navigation/App.jsx"
+import OptimizedForRevenue from "@/sections/optimized-for-revenue/App.jsx"
+import ReachClientsOnAutopilot from "@/sections/reach-clients-on-autopilot/App.jsx"
 import "@/sections/ai-workflows/style.css"
 import "@/sections/automate-your-outreach/style.css"
 import "@/sections/connect-instantly-to-chatgpt/style.css"
@@ -13,36 +23,6 @@ import "@/sections/header-navigation/style.css"
 import "@/sections/optimized-for-revenue/style.css"
 import "@/sections/reach-clients-on-autopilot/style.css"
 import "./instantly.css"
-
-const HeaderNavigation = dynamic(() => import("@/sections/header-navigation/App.jsx"), {
-  ssr: false,
-})
-const FindClientsInstantly = dynamic(() => import("@/sections/find-clients-instantly/App.jsx"), {
-  ssr: false,
-})
-const ReachClientsOnAutopilot = dynamic(
-  () => import("@/sections/reach-clients-on-autopilot/App.jsx"),
-  { ssr: false },
-)
-const AutomateYourOutreach = dynamic(() => import("@/sections/automate-your-outreach/App.jsx"), {
-  ssr: false,
-})
-const AiWorkflows = dynamic(() => import("@/sections/ai-workflows/App.jsx"), { ssr: false })
-const ConnectYourTools = dynamic(() => import("@/sections/connect-your-tools/App.jsx"), {
-  ssr: false,
-})
-const OptimizedForRevenue = dynamic(() => import("@/sections/optimized-for-revenue/App.jsx"), {
-  ssr: false,
-})
-const ConnectInstantlyToChatgpt = dynamic(
-  () => import("@/sections/connect-instantly-to-chatgpt/App.jsx"),
-  { ssr: false },
-)
-const CustomerTestimonials = dynamic(() => import("@/sections/customer-testimonials/App.jsx"), {
-  ssr: false,
-})
-const GetStarted = dynamic(() => import("@/sections/get-started/App.jsx"), { ssr: false })
-const Footer = dynamic(() => import("@/sections/footer/App.jsx"), { ssr: false })
 
 export default function InstantlyRebuild() {
   return (
