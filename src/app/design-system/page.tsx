@@ -27,7 +27,7 @@ const typeScale = [
   {
     label: "Display / hero H1",
     spec: "clamp(2.75rem, 1rem + 5.5vw, 6rem) · 650 · −0.065em",
-    sample: "Designing systems.",
+    sample: "Building interfaces.",
     style: {
       fontSize: "clamp(2.75rem, 1rem + 5.5vw, 6rem)",
       fontWeight: 650,

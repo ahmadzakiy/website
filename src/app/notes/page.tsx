@@ -4,7 +4,10 @@ import { Suspense } from "react"
 import { getAllNotesGroupedByCategory } from "@/lib/supabase"
 
 export const revalidate = 0
-export const metadata: Metadata = { title: "Notes — Ahmad Zakiy" }
+export const metadata: Metadata = {
+  title: "Notes — Ahmad Zakiy",
+  description: "Articles, websites, and tools Ahmad Zakiy keeps coming back to.",
+}
 
 const categories = [
   { key: "articles", title: "Articles", description: "Ideas worth another read." },

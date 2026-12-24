@@ -7,9 +7,9 @@ import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } f
 import { DarkModeToggle } from "./dark-mode-toggle"
 
 const navigation = [
-  { href: "/projects", label: "Work" },
+  { href: "/work", label: "Work" },
   { href: "/notes", label: "Notes" },
-  { href: "/links", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ]
 
 const AURORA_CENTER = 0.5

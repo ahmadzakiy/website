@@ -5,7 +5,7 @@ Run `pnpm check` before calling work done. It lints, type-checks and tests, and 
 | Rules | Defined in |
 | --- | --- |
 | Code style, accessibility, imports, file names | `biome.json` (extends Ultracite) |
-| Data shapes | `src/data/projects.ts` |
+| Data shapes | `src/data/projects.ts`, `src/data/profile.ts` |
 | Motion, color and interaction | `tests/design-rules.test.ts` |
 | Content, assets, environment variables | `tests/content.test.ts` |
 

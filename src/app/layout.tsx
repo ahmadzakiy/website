@@ -38,9 +38,9 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: "Ahmad Zakiy",
+  title: "Ahmad Zakiy — Design Engineer",
   description:
-    "Design Engineer at Mekari, shaping Pixel Design System and building MCP tooling for AI agents.",
+    "Ahmad Zakiy is a Design Engineer building the systems that help people and AI agents turn ideas into working software.",
   icons: {
     icon: "/zakiy.png",
     apple: "/zakiy.png",

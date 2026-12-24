@@ -1,7 +1,13 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  redirects() {
+    return [
+      { source: "/projects", destination: "/work", permanent: true },
+      { source: "/figma", destination: "/work", permanent: true },
+      { source: "/links", destination: "/contact", permanent: true },
+    ]
+  },
 }
 
 export default nextConfig

@@ -4,6 +4,7 @@ import Link from "next/link"
 import ProjectShowcase from "@/components/project-showcase"
 import { Reveal, RevealGroup } from "@/components/reveal"
 import { AuroraBackground } from "@/components/ui/aurora-background"
+import { email, pixelDocsUrl, roles } from "@/data/profile"
 
 export default function Home() {
   return (
@@ -25,26 +26,19 @@ export default function Home() {
             </span>
           </div>
           <h1 id="home-title">
-            Designing systems.
+            Building interfaces
             <br />
-            <span>Building for agents.</span>
+            <span>for humans and agents.</span>
           </h1>
           <p className="hero-description">
-            I’m shaping design systems at{" "}
-            <a href="https://www.mekari.com/" rel="noopener noreferrer" target="_blank">
-              Mekari
-            </a>{" "}
-            and building MCP tooling that helps AI agents build with{" "}
-            <a href="https://docs.mekari.design/" rel="noopener noreferrer" target="_blank">
-              Pixel
-            </a>
-            .
+            Design Engineer with 8+ years in frontend engineering and design systems, helping people
+            and AI agents turn ideas into working software.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#selected-work">
-              Explore my work <ArrowDown aria-hidden="true" size={16} />
+              See my work <ArrowDown aria-hidden="true" size={16} />
             </a>
-            <Link className="text-link" href="/links">
+            <Link className="text-link" href="/contact">
               Get in touch <ArrowUpRight aria-hidden="true" size={17} />
             </Link>
           </div>
@@ -58,61 +52,85 @@ export default function Home() {
         <RevealGroup className="section-heading">
           <RevealGroup>
             <Reveal as="p" className="eyebrow">
-              What I’m building
+              Selected work
             </Reveal>
             <Reveal as="h2" id="selected-work-title">
               Systems, agents, and experiments.
             </Reveal>
           </RevealGroup>
           <Reveal>
-            <Link className="text-link" href="/projects">
+            <Link className="text-link" href="/work">
               All work <ArrowRight aria-hidden="true" size={17} />
             </Link>
           </Reveal>
         </RevealGroup>
         <ProjectShowcase />
       </section>
-      <section aria-labelledby="approach-title" className="approach-section page-width">
+      <section aria-labelledby="focus-title" className="approach-section page-width">
         <RevealGroup className="approach-heading">
           <Reveal as="p" className="eyebrow">
-            The way I work
+            Current focus
           </Reveal>
-          <Reveal as="h2" id="approach-title">
-            The big picture.
+          <Reveal as="h2" id="focus-title">
+            More than components.
             <br />
-            <span>And the tiny details.</span>
+            <span>Context agents can use.</span>
           </Reveal>
         </RevealGroup>
         <RevealGroup className="approach-content">
           <Reveal as="p">
-            I work on shared components, documentation, and MCP tools that help AI agents use Pixel
-            Design System. The goal is to turn design decisions into consistent, working interfaces.
+            At{" "}
+            <a href="https://www.mekari.com/" rel="noopener noreferrer" target="_blank">
+              Mekari
+            </a>
+            , I help make{" "}
+            <a href={pixelDocsUrl} rel="noopener noreferrer" target="_blank">
+              Pixel
+            </a>
+            , our shared design system, usable by AI agents through MCP, Agent Skills, and
+            structured documentation. I also coach product designers moving from static files to
+            working prototypes.
           </Reveal>
           <RevealGroup className="expertise-list">
             <Reveal as="span">
               <Layers2 aria-hidden="true" size={17} /> Design systems
             </Reveal>
             <Reveal as="span">
-              <Code2 aria-hidden="true" size={17} /> Interface engineering
+              <Code2 aria-hidden="true" size={17} /> Frontend engineering
             </Reveal>
             <Reveal as="span">
-              <Bot aria-hidden="true" size={17} /> Agentic AI tooling
+              <Bot aria-hidden="true" size={17} /> Agent workflows
             </Reveal>
           </RevealGroup>
-          <Reveal
-            as="a"
-            className="text-link"
-            href="https://zakiy.dev/"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Meet Bun, my AI agent <ArrowUpRight aria-hidden="true" size={17} />
-            <span className="sr-only">Opens in a new tab</span>
-          </Reveal>
-          <Reveal as="p" className="off-clock">
-            Off the clock: hardcore/punk in my headphones. Still pretending to find peace.
+        </RevealGroup>
+      </section>
+      <section aria-labelledby="home-experience-title" className="home-experience page-width">
+        <RevealGroup className="section-heading">
+          <RevealGroup>
+            <Reveal as="p" className="eyebrow">
+              Experience
+            </Reveal>
+            <Reveal as="h2" id="home-experience-title">
+              Where I’ve worked.
+            </Reveal>
+          </RevealGroup>
+          <Reveal>
+            <Link className="text-link" href="/work#experience">
+              Full experience <ArrowRight aria-hidden="true" size={17} />
+            </Link>
           </Reveal>
         </RevealGroup>
+        <ul className="role-summary">
+          {roles.map((role) => (
+            <li key={role.company}>
+              <strong>{role.company}</strong>
+              <span>{role.title}</span>
+              <span>
+                {role.start}–{role.end}
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
       <section aria-labelledby="home-notes-title" className="notes-preview page-width">
         <RevealGroup className="notes-preview-intro">
@@ -167,13 +185,13 @@ export default function Home() {
         className="home-contact page-width"
       >
         <Reveal as="p" className="eyebrow">
-          A good place to start
+          Contact
         </Reveal>
         <Reveal as="h2" id="home-contact-title">
           Have something in mind?
         </Reveal>
-        <Reveal as="p">A project, a design problem, or just a good conversation.</Reveal>
-        <Reveal as="a" className="button button-primary" href="mailto:in.zakiy@gmail.com">
+        <Reveal as="p">A design system, an agent workflow, or just a good conversation.</Reveal>
+        <Reveal as="a" className="button button-primary" href={`mailto:${email}`}>
           Let’s talk <ArrowUpRight aria-hidden="true" size={16} />
         </Reveal>
       </RevealGroup>

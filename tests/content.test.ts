@@ -2,10 +2,12 @@ import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { test } from "node:test"
+import { roles } from "../src/data/profile.ts"
 import { projects } from "../src/data/projects.ts"
 import { read, sourceFiles } from "./helpers.ts"
 
 const LOCAL_ASSET = /["'(](\/[\w/-]+\.(?:png|jpe?g|svg|webp|avif))["')]/g
+const PHONE_NUMBER = /\+62[\s\d-]{8,}/
 const PUBLIC_ENV = /process\.env\.(NEXT_PUBLIC_\w+)/g
 const JPEG_MARKER = 0xff
 const JPEG_HEADER_LENGTH = 2
@@ -31,6 +33,22 @@ test("projects have unique ids and visible copy", () => {
   for (const { id, title, category, description } of projects) {
     assert.ok(title.trim() && category.trim() && description.trim(), `${id} has empty copy`)
   }
+})
+
+test("roles run newest first without gaps", () => {
+  assert.equal(roles[0].end, "Present")
+  for (const [index, role] of roles.slice(1).entries()) {
+    assert.equal(role.end, roles[index].start, `${role.company} does not lead into the next role`)
+  }
+})
+
+// The CV lists a phone number that is not cleared for publishing.
+test("no phone number is published", () => {
+  const files = [...sourceFiles("src", [".ts", ".tsx"]), "CONTENT.md"]
+  assert.deepEqual(
+    files.filter((path) => PHONE_NUMBER.test(read(path))),
+    [],
+  )
 })
 
 // Work listings use square artwork beside the title. See DESIGN.md.

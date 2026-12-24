@@ -1,52 +1,25 @@
-# Content for the web
+# Site content
 
-## Meta
-> title: Ahmad Zakiy
-> description: Ahmad Zakiy is a Design Engineer at sass company based in Jakarta
+Career facts, links and work descriptions live in `src/data/profile.ts`. Project cards live in `src/data/projects.ts`. Page headlines live in the pages.
 
-# Homepage
-## About
-Ahmad Zakiy is Design Engineer at Mekari, focused on building and scaling Design Systems that help teams craft better interfaces.
+## Structure
 
-When he's not designing and coding, he's listening to hardcore/punk, thinking and exploring the world of AI.
+| Page | Answers |
+| --- | --- |
+| Home | Who is this, what do they make, where have they worked? |
+| Work | Which roles, projects, tools and education, and what do they believe? This is the CV. |
+| Notes | What do they read and use? |
+| Contact | How do I reach them? |
 
-He's based in Jakarta, where it's currently 00:00:00.
+## Writing
 
-## Posts
-**2024** 
-- [Design Systems: The Key to Building Better Products](https://www.zakiy.dev/design-systems-the-key-to-building-better-products)
-- [The Future of Design Systems: Trends to Watch in 2024](https://www.zakiy.dev/the-future-of-design-systems-trends-to-watch-in-2024)
+- The title is **Design Engineer**. "AI Product Builder" can describe a skill, never the headline.
+- Tell the career as frontend engineering that grew into design systems and then agents, not as a change of direction.
+- State what shipped. Leave out percentages, time saved, adoption and business impact unless there is evidence.
+- Use "contribute" or "help" for shared work.
+- Keep Mekari detailed and earlier roles short.
 
-## Photos
-**2024**
-- [Design Systems in Action](https://www.zakiy.dev/photos/design-systems-in-action)
-- [Building Better Products with Design Systems](https://www.zakiy.dev/photos/building-better-products-with-design-systems)
+## Missing before these can be published
 
-## Projects
-**2024**
-- [Design System Toolkit](https://www.zakiy.dev/projects/design-system-toolkit)
-- [Component Library for SaaS Products](https://www.zakiy.dev/projects/component-library-for-saas-products)
-
-## Collections
-- https://www.discogs.com/user/ahmadxzakiy/collection
-- https://bandcamp.com/zakiy
-
-## Contact
-Email: in.zakiy@gmail.com
-LinkedIn: ahmadzakiy
-GitHub: ahmadzakiy
-
-
-### Footer
-© 2024 Ahmad Zakiy. All rights reserved. | Built with Next.js and tailwindcss
-
-
-# Notes
-## Articles
-- https://about.google/company-info/philosophy/
-
-## Websites
-- https://lawsofux.com/
-
-## Software
-- https://www.tailwindcss.com/
+- Case studies for Pixel (agent readiness, designer prototyping, multi-product scale): problem, own contribution, decisions, screenshots and outcome.
+- Purpose, role and outcome for Agathisma, Spitheal, Provalindonusa, SiHalal Care, Tredo and Hearsay.
