@@ -1,6 +1,5 @@
 import { ArrowUpRight } from "lucide-react"
 import type { Metadata } from "next"
-import Link from "next/link"
 import ProjectShowcase from "@/components/project-showcase"
 import { education, pixelDocsUrl, roles, toolkit } from "@/data/profile"
 import { projects } from "@/data/projects"
@@ -92,9 +91,6 @@ export default function WorkPage() {
           <span>It will be operated by them.</span>
         </h2>
         <p>Off the clock: hardcore/punk in my headphones. Still pretending to find peace.</p>
-        <Link className="page-next text-link" href="/contact">
-          Get in touch <ArrowUpRight aria-hidden="true" size={17} />
-        </Link>
       </section>
     </main>
   )

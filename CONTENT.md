@@ -8,6 +8,7 @@ Career facts, links and work descriptions live in `src/data/profile.ts`. Project
 | --- | --- |
 | Home | Who is this, what do they make, where have they worked? |
 | Work | Which roles, projects, tools and education, and what do they believe? This is the CV. |
+| Skills | Which agent skills can I install? Read at build time from the `ahmadzakiy/skills` repo, installed as the `zakiy-skills` package. |
 | Notes | What do they read and use? |
 | Contact | How do I reach them? |
 

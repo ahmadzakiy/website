@@ -1,6 +1,12 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    rules: {
+      // Files imported with `?raw` become strings. The skills page uses this.
+      "*.md": { condition: { query: "?raw" }, type: "text" },
+    },
+  },
   redirects() {
     return [
       { source: "/projects", destination: "/work", permanent: true },

@@ -8,6 +8,7 @@ import { DarkModeToggle } from "./dark-mode-toggle"
 
 const navigation = [
   { href: "/work", label: "Work" },
+  { href: "/skills", label: "Skills" },
   { href: "/notes", label: "Notes" },
   { href: "/contact", label: "Contact" },
 ]

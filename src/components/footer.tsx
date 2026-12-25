@@ -1,22 +1,34 @@
+import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { email, socialLinks } from "@/data/profile"
 
-export default function Footer() {
+export default function Footer({ showInvite }: { showInvite: boolean }) {
   return (
     <footer className="site-footer">
-      <Link className="footer-signature" href="/">
-        Ahmad Zakiy<span>Design Engineer, Jakarta</span>
-      </Link>
-      <nav aria-label="Elsewhere" className="footer-links">
-        <a href={`mailto:${email}`}>Email</a>
-        {socialLinks.map(({ label, href }) => (
-          <a href={href} key={label} rel="noopener noreferrer" target="_blank">
-            {label}
-            <span className="sr-only">Opens in a new tab</span>
+      {showInvite ? (
+        <div className="footer-invite">
+          <h2>Have something in mind?</h2>
+          <p>A design system, an agent workflow, or just a good conversation.</p>
+          <a className="button button-primary" href={`mailto:${email}`}>
+            Let’s talk <ArrowUpRight aria-hidden="true" size={16} />
           </a>
-        ))}
-      </nav>
-      <span>© {new Date().getFullYear()}</span>
+        </div>
+      ) : null}
+      <div className="footer-bar">
+        <Link className="footer-signature" href="/">
+          Ahmad Zakiy<span>Design Engineer, Jakarta</span>
+        </Link>
+        <nav aria-label="Elsewhere" className="footer-links">
+          <a href={`mailto:${email}`}>Email</a>
+          {socialLinks.map(({ label, href }) => (
+            <a href={href} key={label} rel="noopener noreferrer" target="_blank">
+              {label}
+              <span className="sr-only">Opens in a new tab</span>
+            </a>
+          ))}
+        </nav>
+        <span>© {new Date().getFullYear()}</span>
+      </div>
     </footer>
   )
 }

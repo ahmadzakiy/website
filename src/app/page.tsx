@@ -4,7 +4,7 @@ import Link from "next/link"
 import ProjectShowcase from "@/components/project-showcase"
 import { Reveal, RevealGroup } from "@/components/reveal"
 import { AuroraBackground } from "@/components/ui/aurora-background"
-import { email, pixelDocsUrl, roles } from "@/data/profile"
+import { pixelDocsUrl, roles } from "@/data/profile"
 
 export default function Home() {
   return (
@@ -179,22 +179,6 @@ export default function Home() {
           </Reveal>
         </RevealGroup>
       </section>
-      <RevealGroup
-        aria-labelledby="home-contact-title"
-        as="section"
-        className="home-contact page-width"
-      >
-        <Reveal as="p" className="eyebrow">
-          Contact
-        </Reveal>
-        <Reveal as="h2" id="home-contact-title">
-          Have something in mind?
-        </Reveal>
-        <Reveal as="p">A design system, an agent workflow, or just a good conversation.</Reveal>
-        <Reveal as="a" className="button button-primary" href={`mailto:${email}`}>
-          Let’s talk <ArrowUpRight aria-hidden="true" size={16} />
-        </Reveal>
-      </RevealGroup>
     </main>
   )
 }

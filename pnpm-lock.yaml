@@ -84,6 +84,9 @@ importers:
       wrangler:
         specifier: 4.169.0
         version: 4.169.0(@types/node@22.20.7)
+      zakiy-skills:
+        specifier: github:ahmadzakiy/skills
+        version: https://codeload.github.com/ahmadzakiy/skills/tar.gz/507873cd59ca14401850d5043e6dbd5849765adf
 
 packages:
 
@@ -2853,6 +2856,10 @@ packages:
 
   youch@4.1.0-beta.10:
     resolution: {integrity: sha512-rLfVLB4FgQneDr0dv1oddCVZmKjcJ6yX6mS4pU82Mq/Dt9a3cLZQ62pDBL4AUO+uVrCvtWz3ZFUL2HFAFJ/BXQ==}
+
+  zakiy-skills@https://codeload.github.com/ahmadzakiy/skills/tar.gz/507873cd59ca14401850d5043e6dbd5849765adf:
+    resolution: {tarball: https://codeload.github.com/ahmadzakiy/skills/tar.gz/507873cd59ca14401850d5043e6dbd5849765adf}
+    version: 0.1.0
 
   zod-to-json-schema@3.24.6:
     resolution: {integrity: sha512-h/z3PKvcTcTetyjl1fkj79MHNEjm+HpD6NXheWjzOekY7kV+lwDYnHw+ivHkijnCSMz1yJaWBD9vu/Fcmk+vEg==}
@@ -5974,6 +5981,8 @@ snapshots:
       '@speed-highlight/core': 1.2.14
       cookie: 1.1.1
       youch-core: 0.3.3
+
+  zakiy-skills@https://codeload.github.com/ahmadzakiy/skills/tar.gz/507873cd59ca14401850d5043e6dbd5849765adf: {}
 
   zod-to-json-schema@3.24.6(zod@3.25.76):
     dependencies:

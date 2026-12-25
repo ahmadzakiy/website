@@ -62,6 +62,22 @@ test("smooth anchor glides only apply when motion is allowed", () => {
   }
 })
 
+// The footer is pinned under the page. 2026-12-24: "like this fixed bottom"
+// overflow: hidden on both html and body makes body a scroll container, and
+// every sticky element silently stops sticking.
+test("html and body never become scroll containers", () => {
+  const roots = SITE_CSS.flatMap((path) => rulesIn(parseCss(path))).filter((rule) =>
+    rule.selectors.some((selector) => selector === "html" || selector === "body"),
+  )
+  const offenders = roots.filter((rule) =>
+    declarations(rule).some(
+      ({ prop, value }) => prop.startsWith("overflow") && !["clip", "visible"].includes(value),
+    ),
+  )
+  assert.ok(roots.length > 0, "no html or body rules found")
+  assert.deepEqual(offenders.map(where), [])
+})
+
 // 2026-11-18: "i like quiet" — keep attention on the content.
 test("no looping decorative animation in site CSS", () => {
   const loops = SITE_CSS.flatMap((path) => rulesIn(parseCss(path))).filter((rule) =>

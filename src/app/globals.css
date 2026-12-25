@@ -58,10 +58,12 @@
   --color-ring: #6b7280;
 }
 
+/* clip, not hidden: hidden on both turns body into a scroll container, and
+   position: sticky stops working on every page. */
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: no-preference) {

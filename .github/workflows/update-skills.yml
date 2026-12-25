@@ -1,0 +1,42 @@
+name: Update skills
+
+# The skills repo starts this workflow on every push to its main branch.
+# The commit below then starts the normal deploy.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-skills
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEFTHOOK: 0
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm update zakiy-skills
+      - run: pnpm check
+      - name: Commit the new version
+        run: |
+          git add package.json pnpm-lock.yaml
+          if git diff --cached --quiet; then
+            echo "Skills are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update skills"
+          git push
