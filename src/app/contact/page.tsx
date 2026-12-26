@@ -35,7 +35,7 @@ export default function ContactPage() {
           <br />
           Usually somewhere between Figma and a code editor.
         </p>
-        <ul className="social-links">
+        <ul className="social-links link-list">
           {socialLinks.map(({ label, href }) => (
             <li key={label}>
               <a className="text-link" href={href} rel="noopener noreferrer" target="_blank">

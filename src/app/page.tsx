@@ -149,7 +149,7 @@ export default function Home() {
             A growing collection of articles, websites, and tools that caught my attention.
           </Reveal>
         </RevealGroup>
-        <RevealGroup className="notes-preview-links">
+        <RevealGroup className="notes-preview-links link-list">
           <Reveal>
             <Link href="/notes#articles">
               <span>

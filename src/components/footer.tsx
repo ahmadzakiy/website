@@ -18,7 +18,7 @@ export default function Footer({ showInvite }: { showInvite: boolean }) {
         <Link className="footer-signature" href="/">
           Ahmad Zakiy<span>Design Engineer, Jakarta</span>
         </Link>
-        <nav aria-label="Elsewhere" className="footer-links">
+        <nav aria-label="Elsewhere" className="footer-links link-list">
           <a href={`mailto:${email}`}>Email</a>
           {socialLinks.map(({ label, href }) => (
             <a href={href} key={label} rel="noopener noreferrer" target="_blank">

@@ -5,6 +5,7 @@ export type Role = {
   end: number | "Present"
   summary: string
   highlights: { title?: string; items: string[] }[]
+  docs?: { label: string; href: string }[]
 }
 
 export const email = "in.zakiy@gmail.com"
@@ -51,6 +52,7 @@ export const roles: Role[] = [
         ],
       },
     ],
+    docs: [{ label: "Mekari Pixel docs", href: pixelDocsUrl }],
   },
   {
     company: "Bukalapak",
@@ -58,15 +60,29 @@ export const roles: Role[] = [
     start: 2019,
     end: 2022,
     summary:
-      "Worked across product design and frontend engineering on reusable web foundations and internal tools.",
+      "Maintained Bazaar, Bukalapak’s design system, and worked across product design and frontend engineering on customer and internal tools.",
     highlights: [
       {
+        title: "Design system",
         items: [
-          "Built and maintained the Bazaar UI libraries for desktop and mobile web.",
+          "Built and maintained Bazaar’s Vue component libraries for desktop and mobile web.",
+          "Supported shared and team-specific components, design tokens, icons, and illustrations.",
+          "Wrote the guide that takes engineers from a Figma handoff to a working page, and on to contributing to Bazaar.",
+        ],
+      },
+      {
+        title: "Product",
+        items: [
           "Migrated the Single KYC experience from native to WebView.",
           "Developed fraud-detection dashboards and internal operations interfaces.",
         ],
       },
+    ],
+    // The main Bazaar site asks for a company login. These are public.
+    docs: [
+      { label: "Bazaar desktop web", href: "https://bazaar-dweb.bukalapak.design" },
+      { label: "Bazaar mobile web", href: "https://bazaar-mweb.bukalapak.design" },
+      { label: "Bazaar icons", href: "https://bazaar-visual.bukalapak.design" },
     ],
   },
   {

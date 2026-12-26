@@ -19,7 +19,7 @@ export default function ProjectShowcase({ items = projects }: { items?: readonly
   }
 
   return (
-    <RevealGroup className="project-grid">
+    <RevealGroup className="project-grid link-list">
       {items.map((project) => (
         <Reveal as="article" className="work-card" key={project.id}>
           <a

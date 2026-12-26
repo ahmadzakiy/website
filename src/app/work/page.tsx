@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 import type { Metadata } from "next"
 import ProjectShowcase from "@/components/project-showcase"
-import { education, pixelDocsUrl, roles, toolkit } from "@/data/profile"
+import { education, roles, toolkit } from "@/data/profile"
 import { projects } from "@/data/projects"
 
 export const metadata: Metadata = {
@@ -28,13 +28,7 @@ export default function WorkPage() {
         </p>
       </header>
       <section aria-labelledby="experience-title" className="detail-section" id="experience">
-        <div className="section-heading">
-          <h2 id="experience-title">Experience</h2>
-          <a className="text-link" href={pixelDocsUrl} rel="noopener noreferrer" target="_blank">
-            Mekari Pixel docs <ArrowUpRight aria-hidden="true" size={17} />
-            <span className="sr-only">Opens in a new tab</span>
-          </a>
-        </div>
+        <h2 id="experience-title">Experience</h2>
         <ol>
           {roles.map((role) => (
             <li className="detail-row" key={role.company}>
@@ -57,6 +51,23 @@ export default function WorkPage() {
                     </ul>
                   </div>
                 ))}
+                {role.docs ? (
+                  <ul className="role-docs link-list">
+                    {role.docs.map(({ label, href }) => (
+                      <li key={href}>
+                        <a
+                          className="text-link"
+                          href={href}
+                          rel="noopener noreferrer"
+                          target="_blank"
+                        >
+                          {label} <ArrowUpRight aria-hidden="true" size={17} />
+                          <span className="sr-only">Opens in a new tab</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             </li>
           ))}
@@ -68,8 +79,8 @@ export default function WorkPage() {
         </div>
         <ProjectShowcase items={independentProjects} />
       </section>
-      <section aria-labelledby="toolkit-title" className="detail-section">
-        <h2 id="toolkit-title">Toolkit and education</h2>
+      <section aria-labelledby="tools-title" className="detail-section">
+        <h2 id="tools-title">Tools</h2>
         <dl>
           {toolkit.map(({ area, skills }) => (
             <div className="detail-row" key={area}>
@@ -77,6 +88,11 @@ export default function WorkPage() {
               <dd>{skills}</dd>
             </div>
           ))}
+        </dl>
+      </section>
+      <section aria-labelledby="education-title" className="detail-section">
+        <h2 id="education-title">Education</h2>
+        <dl>
           <div className="detail-row">
             <dt>{education.school}</dt>
             <dd>
