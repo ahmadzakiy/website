@@ -1,13 +1,16 @@
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import type { Metadata } from "next"
+import Link from "next/link"
+import CopyForAi from "@/components/copy-for-ai"
 import ProjectShowcase from "@/components/project-showcase"
-import { education, roles, toolkit } from "@/data/profile"
+import { background, education, roles, toolkit } from "@/data/profile"
 import { projects } from "@/data/projects"
 
 export const metadata: Metadata = {
   title: "Work — Ahmad Zakiy",
   description:
     "8+ years across frontend engineering and design systems at Mekari, Bukalapak, tiket.com, and NoLimit, plus independent projects.",
+  alternates: { types: { "text/markdown": "/work.md" } },
 }
 
 const independentProjects = projects.filter(({ id }) => id !== "pixel")
@@ -22,10 +25,13 @@ export default function WorkPage() {
           <br />
           <span>Now agents, too.</span>
         </h1>
-        <p>
-          I’m a Design Engineer in Jakarta. I started in frontend engineering, moved into design
-          systems, and now help make those systems usable by AI agents.
-        </p>
+        <p>{background}</p>
+        <div className="page-actions">
+          <CopyForAi href="/llms-full.txt" />
+          <Link className="text-link" href="/agents">
+            View as an agent <ArrowRight aria-hidden="true" size={17} />
+          </Link>
+        </div>
       </header>
       <section aria-labelledby="experience-title" className="detail-section" id="experience">
         <h2 id="experience-title">Experience</h2>

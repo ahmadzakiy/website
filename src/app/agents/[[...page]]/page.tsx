@@ -1,0 +1,54 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import CopyForAi from "@/components/copy-for-ai"
+import MarkdownSource from "@/components/markdown-source"
+import { siteUrl } from "@/data/profile"
+import { agentFiles, findAgentFile } from "@/lib/agent-files"
+
+export const revalidate = 0
+export const metadata: Metadata = {
+  title: "For agents — Ahmad Zakiy",
+  description:
+    "What AI agents read when they visit this site: the same content, as plain Markdown.",
+  alternates: { types: { "text/markdown": "/llms.txt" } },
+}
+
+export default async function AgentsPage({ params }: { params: Promise<{ page?: string[] }> }) {
+  const { page = ["index"] } = await params
+  const found = page.length === 1 ? findAgentFile(page[0]) : undefined
+  if (!found) {
+    notFound()
+  }
+  const text = await found.read()
+  return (
+    <main className="agents-page interior-page page-width" id="main-content">
+      <header className="agents-header">
+        <div>
+          <h1>~/ahmadzakiy</h1>
+          <p>What AI agents read when they visit this site.</p>
+        </div>
+        <CopyForAi href={`/${found.file}`} />
+      </header>
+      <div className="terminal">
+        <nav aria-label="Files" className="terminal-files">
+          {Object.entries(agentFiles).map(([name, { file }]) => (
+            <Link
+              aria-current={file === found.file ? "page" : undefined}
+              href={name === "index" ? "/agents" : `/agents/${name}`}
+              key={name}
+              prefetch
+              scroll={false}
+            >
+              {file}
+            </Link>
+          ))}
+        </nav>
+        <p className="terminal-command">
+          <span aria-hidden="true">$ </span>curl {siteUrl}/{found.file}
+        </p>
+        <MarkdownSource text={text} />
+      </div>
+    </main>
+  )
+}

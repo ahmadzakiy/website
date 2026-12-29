@@ -7,6 +7,7 @@ export const revalidate = 0
 export const metadata: Metadata = {
   title: "Notes — Ahmad Zakiy",
   description: "Articles, websites, and tools Ahmad Zakiy keeps coming back to.",
+  alternates: { types: { "text/markdown": "/notes.md" } },
 }
 
 const categories = [

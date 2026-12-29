@@ -11,6 +11,9 @@ Career facts, links and work descriptions live in `src/data/profile.ts`. Project
 | Skills | Which agent skills can I install? Read at build time from the `ahmadzakiy/skills` repo, installed as the `zakiy-skills` package. |
 | Notes | What do they read and use? |
 | Contact | How do I reach them? |
+| For agents (`/agents`) | What does an AI agent read here? Linked from the navbar and Work. The footer link opens `/llms-full.txt` directly. |
+
+AI agents read the same content as Markdown at `/llms.txt`, `/llms-full.txt` and `/work.md`, or from the page address with `Accept: text/markdown`. `src/lib/markdown.ts` builds it from the data files, so headlines and copy written directly in a page do not reach agents.
 
 ## Writing
 

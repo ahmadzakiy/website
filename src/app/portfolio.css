@@ -516,6 +516,11 @@
   color: rgb(29 29 31 / 72%);
 }
 
+.button-quiet {
+  background: var(--surface);
+  color: var(--ink);
+}
+
 .home-hero-aurora .button-primary {
   background: var(--ink);
   color: var(--page);
@@ -1061,8 +1066,100 @@
   text-wrap: pretty;
 }
 
-.page-intro .button {
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
   margin-top: 2rem;
+}
+
+.page-actions .button {
+  min-width: 8.75rem;
+}
+
+/* /agents: the Markdown files, shown the way an agent gets them. */
+.agents-page {
+  font-family: var(--font-mono);
+}
+
+.agents-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.agents-header h1 {
+  font-weight: 600;
+}
+
+.agents-header p {
+  color: var(--muted);
+}
+
+.agents-header .button {
+  min-width: 8.75rem;
+  font-family: var(--font-sans);
+}
+
+.terminal {
+  padding: 0.75rem 2rem 2.5rem;
+  border-radius: 1.5rem;
+  background: var(--surface);
+  font-size: 0.8125rem;
+  line-height: 1.75;
+}
+
+.terminal-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-inline: -1.25rem;
+}
+
+.terminal-files a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 2rem;
+  color: var(--muted);
+}
+
+.terminal-files a[aria-current="page"] {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+
+.terminal-command {
+  margin-block: 1.5rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.markdown-source {
+  font-family: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Text for screen readers must not end up in a copied selection. */
+.markdown-source .sr-only {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.markdown-heading {
+  font-weight: 600;
+}
+
+.markdown-address {
+  color: var(--muted);
 }
 
 .contact-page {
@@ -1237,7 +1334,11 @@
     color: var(--ink);
   }
 
-  .copy-command button:hover {
+  .terminal-files a:hover, .markdown-source a:hover .markdown-address {
+    color: var(--ink);
+  }
+
+  .copy-command button:hover, .button-quiet:hover {
     background: color-mix(in srgb, var(--ink) 8%, transparent);
   }
 
@@ -1566,6 +1667,20 @@
 
   .page-intro > p:not(.eyebrow) {
     font-size: 0.9375rem;
+  }
+
+  .terminal {
+    padding: 0.75rem 1.25rem 1.75rem;
+    border-radius: 1.25rem;
+    font-size: 0.75rem;
+  }
+
+  .terminal-files {
+    margin-inline: -0.5rem;
+  }
+
+  .terminal-files a {
+    padding-inline: 0.75rem;
   }
 
   .contact-email {

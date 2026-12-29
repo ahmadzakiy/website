@@ -10,6 +10,7 @@ const navigation = [
   { href: "/work", label: "Work" },
   { href: "/skills", label: "Skills" },
   { href: "/notes", label: "Notes" },
+  { href: "/agents", label: "Agents" },
   { href: "/contact", label: "Contact" },
 ]
 
@@ -109,7 +110,11 @@ export default function Navbar() {
           >
             {navigation.map((item) => (
               <Link
-                aria-current={pathname === item.href ? "page" : undefined}
+                aria-current={
+                  pathname === item.href || pathname.startsWith(`${item.href}/`)
+                    ? "page"
+                    : undefined
+                }
                 href={item.href}
                 key={item.href}
                 onClick={() => setMenuOpen(false)}

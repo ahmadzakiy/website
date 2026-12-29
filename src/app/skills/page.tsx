@@ -1,29 +1,16 @@
 import { ArrowUpRight } from "lucide-react"
 import type { Metadata } from "next"
 import CopyCommand from "@/components/copy-command"
-import { listSkills, skillsRepo, skillsRepoUrl } from "@/lib/skills"
-
-// The files become part of the bundle, because the worker has no node_modules to read.
-// .github/workflows/update-skills.yml deploys again when the skills repo changes.
-const modules = import.meta.glob<{ default: string }>(
-  "/node_modules/zakiy-skills/skills/*/SKILL.md",
-  {
-    eager: true,
-    query: "?raw",
-  },
-)
-// `import: "default"` would be shorter, but it returns undefined in production builds.
-const files = Object.fromEntries(
-  Object.entries(modules).map(([path, module]) => [path, module.default]),
-)
+import { skills } from "@/data/skills"
+import { skillsRepo, skillsRepoUrl } from "@/lib/skills"
 
 export const metadata: Metadata = {
   title: "Skills — Ahmad Zakiy",
   description: "Agent skills by Ahmad Zakiy. Install them with npx skills.",
+  alternates: { types: { "text/markdown": "/skills.md" } },
 }
 
 export default function SkillsPage() {
-  const skills = listSkills(files)
   return (
     <main className="interior-page page-width" id="main-content">
       <header className="page-intro">

@@ -112,7 +112,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/lib/utils.ts"],
+      "includes": ["src/lib/markdown.ts", "src/lib/utils.ts"],
       "linter": {
         "rules": {
           "style": {

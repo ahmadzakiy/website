@@ -8,6 +8,14 @@ export type Role = {
   docs?: { label: string; href: string }[]
 }
 
+export const siteUrl = "https://ahmadzakiy.com"
+
+export const summary =
+  "Design Engineer with 8+ years in frontend engineering and design systems, helping people and AI agents turn ideas into working software."
+
+export const background =
+  "I’m a Design Engineer in Jakarta. I started in frontend engineering, moved into design systems, and now help make those systems usable by AI agents."
+
 export const email = "in.zakiy@gmail.com"
 
 export const socialLinks = [

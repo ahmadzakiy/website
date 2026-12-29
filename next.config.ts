@@ -7,6 +7,27 @@ const nextConfig: NextConfig = {
       "*.md": { condition: { query: "?raw" }, type: "text" },
     },
   },
+  // The site for AI agents: see src/lib/agent-files.ts.
+  rewrites() {
+    const markdown = [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] as const
+    return {
+      // Before files, because these paths are also pages.
+      beforeFiles: [
+        { source: "/llms.txt", destination: "/md/index" },
+        { source: "/llms-full.txt", destination: "/md/full" },
+        { source: "/:page(work|skills|notes|contact).md", destination: "/md/:page" },
+        { source: "/", destination: "/md/index", has: [...markdown] },
+        { source: "/agents", destination: "/md/index", has: [...markdown] },
+        {
+          source: "/:page(work|skills|notes|contact)",
+          destination: "/md/:page",
+          has: [...markdown],
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    }
+  },
   redirects() {
     return [
       { source: "/projects", destination: "/work", permanent: true },

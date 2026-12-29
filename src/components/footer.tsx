@@ -2,6 +2,12 @@ import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { email, socialLinks } from "@/data/profile"
 
+const links = [
+  { label: "Email", href: `mailto:${email}` },
+  ...socialLinks,
+  { label: "For agents", href: "/llms-full.txt" },
+]
+
 export default function Footer({ showInvite }: { showInvite: boolean }) {
   return (
     <footer className="site-footer">
@@ -18,9 +24,8 @@ export default function Footer({ showInvite }: { showInvite: boolean }) {
         <Link className="footer-signature" href="/">
           Ahmad Zakiy<span>Design Engineer, Jakarta</span>
         </Link>
-        <nav aria-label="Elsewhere" className="footer-links link-list">
-          <a href={`mailto:${email}`}>Email</a>
-          {socialLinks.map(({ label, href }) => (
+        <nav aria-label="Footer" className="footer-links link-list">
+          {links.map(({ label, href }) => (
             <a href={href} key={label} rel="noopener noreferrer" target="_blank">
               {label}
               <span className="sr-only">Opens in a new tab</span>

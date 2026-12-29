@@ -6,6 +6,7 @@ import "./globals.css"
 import "./portfolio.css"
 
 import { ThemeProvider } from "@/components/theme-provider"
+import { siteUrl } from "@/data/profile"
 import { cn } from "@/lib/utils"
 
 const instrumentSerif = Instrument_Serif({
@@ -38,6 +39,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Ahmad Zakiy — Design Engineer",
   description:
     "Ahmad Zakiy is a Design Engineer building the systems that help people and AI agents turn ideas into working software.",

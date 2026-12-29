@@ -1,10 +1,15 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Bot, Code2, Layers2 } from "lucide-react"
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import ProjectShowcase from "@/components/project-showcase"
 import { Reveal, RevealGroup } from "@/components/reveal"
 import { AuroraBackground } from "@/components/ui/aurora-background"
-import { pixelDocsUrl, roles } from "@/data/profile"
+import { pixelDocsUrl, roles, summary } from "@/data/profile"
+
+export const metadata: Metadata = {
+  alternates: { types: { "text/markdown": "/llms.txt" } },
+}
 
 export default function Home() {
   return (
@@ -30,10 +35,7 @@ export default function Home() {
             <br />
             <span>for humans and agents.</span>
           </h1>
-          <p className="hero-description">
-            Design Engineer with 8+ years in frontend engineering and design systems, helping people
-            and AI agents turn ideas into working software.
-          </p>
+          <p className="hero-description">{summary}</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#selected-work">
               See my work <ArrowDown aria-hidden="true" size={16} />
