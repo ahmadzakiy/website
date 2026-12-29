@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
-import { DarkModeToggle } from "@/components/dark-mode-toggle"
+import { AppearanceMenu } from "@/components/appearance-menu"
 import JakartaClock from "@/components/jakarta-clock"
 import ProjectShowcase from "@/components/project-showcase"
 import { Reveal, RevealGroup } from "@/components/reveal"
@@ -148,7 +148,7 @@ export default function DesignSystemPage() {
             </a>
             <a href="#ds-components-title">Notes</a>
           </span>
-          <DarkModeToggle />
+          <AppearanceMenu />
         </div>
 
         <h3 className="ds-subhead">Identity</h3>

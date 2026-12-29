@@ -7,7 +7,7 @@ import { background, education, roles, toolkit } from "@/data/profile"
 import { projects } from "@/data/projects"
 
 export const metadata: Metadata = {
-  title: "Work — Ahmad Zakiy",
+  title: "Works — Ahmad Zakiy",
   description:
     "8+ years across frontend engineering and design systems at Mekari, Bukalapak, tiket.com, and NoLimit, plus independent projects.",
   alternates: { types: { "text/markdown": "/work.md" } },
@@ -19,7 +19,7 @@ export default function WorkPage() {
   return (
     <main className="interior-page page-width" id="main-content">
       <header className="page-intro">
-        <p className="eyebrow">Work</p>
+        <p className="eyebrow">Works</p>
         <h1>
           Interfaces, then systems.
           <br />

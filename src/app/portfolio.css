@@ -7,6 +7,10 @@
   --line: #dedee3;
   --blue: #0069d4;
   --glass: rgb(251 251 253 / 82%);
+  --primary: #0071e3;
+  --primary-hover: #0078ed;
+  --on-primary: #fff;
+  --aurora-image: url("/images/hero-gradient-light.jpg");
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* Half the navbar's height. The hero aurora docks into the same shape. */
   --nav-radius: 2.0625rem;
@@ -28,7 +32,66 @@
   --line: #36373d;
   --blue: #78b7ff;
   --glass: rgb(30 31 35 / 88%);
+  --aurora-image: url("/images/hero-gradient-dark.jpg");
   color-scheme: dark;
+}
+
+/* The other colors a visitor can pick. :where() keeps the dark rules as light as
+   the rest, so the contrast preference further down still wins. */
+[data-color="spice"] .portfolio {
+  --page: #f0e7d3;
+  --ink: #2a1710;
+  --muted: #6b4d38;
+  --surface: #e5d8bd;
+  --card: #f8f1e2;
+  --line: #d3c09c;
+  --blue: #a63c14;
+  --glass: rgb(240 231 211 / 82%);
+  --aurora-image: url("/images/hero-gradient-spice-light.jpg");
+  --thumbnail-filter: sepia(85%) saturate(170%) hue-rotate(-14deg);
+}
+
+:where(.dark)[data-color="spice"] .portfolio {
+  --page: #140a07;
+  --ink: #f7e9d3;
+  --muted: #c4a88e;
+  --surface: #22130d;
+  --card: #2c1a12;
+  --line: #4a2c1d;
+  --blue: #ec9040;
+  --glass: rgb(34 19 13 / 88%);
+  --aurora-image: url("/images/hero-gradient-spice-dark.jpg");
+}
+
+[data-color="sea"] .portfolio {
+  --page: #eef3f1;
+  --ink: #0f2530;
+  --muted: #4a626c;
+  --surface: #dfe9e7;
+  --card: #f8fbfa;
+  --line: #c5d5d4;
+  --blue: #0b6a86;
+  --glass: rgb(238 243 241 / 82%);
+  --aurora-image: url("/images/hero-gradient-sea-light.jpg");
+  --thumbnail-filter: sepia(100%) saturate(110%) hue-rotate(150deg);
+}
+
+:where(.dark)[data-color="sea"] .portfolio {
+  --page: #07131a;
+  --ink: #e6f1f0;
+  --muted: #98b1b7;
+  --surface: #0f2029;
+  --card: #152a35;
+  --line: #27414d;
+  --blue: #6cc3d6;
+  --glass: rgb(15 32 41 / 88%);
+  --aurora-image: url("/images/hero-gradient-sea-dark.jpg");
+}
+
+:is([data-color="spice"], [data-color="sea"]) .portfolio {
+  --primary: var(--ink);
+  --primary-hover: color-mix(in srgb, var(--ink) 88%, transparent);
+  --on-primary: var(--page);
 }
 
 .portfolio :where(a, button, input):focus-visible {
@@ -100,30 +163,16 @@
   pointer-events: none;
 }
 
-/* Once the hero aurora scrolls past the navbar, the navbar takes the aurora
-   over as its own background instead of fading to the plain page color.
-   The image is slightly oversized so the pointer can pan it without exposing
-   edges, and it settles back to center when the pointer leaves. */
+/* Once the hero scrolls past the navbar, the navbar gets the same background as
+   on every other page. The layer below already blurs what passes behind it. */
 .site-header[data-home] .site-header-inner::before {
-  opacity: 0;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background-color: var(--page);
-  background-image: url("/images/hero-gradient-light.jpg");
-  background-position: calc(50% + var(--nav-aurora-x, 0px)) calc(50% + var(--nav-aurora-y, 0px));
-  background-size: 140% auto;
-  background-repeat: no-repeat;
   /* Lives here, not on the navbar, so it fades in with this layer's opacity. */
   box-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 10px 30px -6px rgb(0 0 0 / 22%);
-  transition: background-position 700ms var(--ease-out);
-}
-
-.site-header[data-home] .site-header-inner:hover::before {
-  transition-duration: 420ms;
 }
 
 .dark .site-header[data-home] .site-header-inner::before {
-  background-image: url("/images/hero-gradient-dark.jpg");
   box-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 12px 32px -6px rgb(0 0 0 / 70%);
 }
 
@@ -203,6 +252,174 @@
   color: var(--ink);
   cursor: pointer;
   transition: transform 100ms var(--ease-out);
+}
+
+.appearance-menu {
+  position: fixed;
+  inset: 5.75rem max(1.5rem, 50vw - 35rem) auto auto;
+  width: min(20rem, calc(100vw - 2.5rem));
+  max-height: calc(100dvh - 7rem);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--page);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: calc(100% - 2rem) top;
+  transition-property: opacity, transform, display, overlay;
+  /* Leaves faster than it arrives. */
+  transition-duration: 140ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+.appearance-menu:popover-open {
+  opacity: 1;
+  transform: none;
+  transition-duration: 200ms;
+}
+
+@starting-style {
+  .appearance-menu:popover-open {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+.appearance-menu fieldset + fieldset {
+  margin-top: 0.875rem;
+}
+
+.appearance-menu legend {
+  margin-bottom: 0.375rem;
+  padding-inline: 0.25rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.appearance-tiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.appearance-tiles label {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.appearance-picture,
+.appearance-swatch {
+  border-radius: 0.875rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+  transition: transform 100ms var(--ease-out);
+}
+
+.appearance-tiles label:active :is(.appearance-picture, .appearance-swatch) {
+  transform: scale(0.97);
+}
+
+.appearance-picture {
+  height: 5.25rem;
+  background: var(--surface) center / cover no-repeat;
+}
+
+/* The robot stands on the right. */
+.appearance-picture[data-style="ocean"] {
+  background-position: 100% 50%;
+}
+
+/* Close up, or grain and dots are too small to tell apart. */
+.appearance-picture[data-size="texture"] {
+  height: 3.5rem;
+  background-position: 22% 78%;
+  background-size: 260% auto;
+}
+
+.appearance-picture[data-size="texture"][data-style="galaxy"] {
+  background-position: 50% 72%;
+}
+
+.appearance-picture[data-size="texture"][data-style="ocean"] {
+  background-position: 96% 76%;
+}
+
+.appearance-picture[data-texture="dither"] {
+  image-rendering: pixelated;
+}
+
+.appearance-swatch {
+  height: 2.25rem;
+}
+
+.appearance-swatch[data-swatch="mono"] {
+  background: linear-gradient(100deg, #dcdce0, #8b8b91 55%, #2a2a2e);
+}
+
+.appearance-swatch[data-swatch="spice"] {
+  background: linear-gradient(100deg, #f4cfa4, #cc5a26 55%, #3f130b);
+}
+
+.appearance-swatch[data-swatch="sea"] {
+  background: linear-gradient(100deg, #c6dedd, #3a7f92 55%, #0b2536);
+}
+
+.appearance-tiles label:has(:checked) {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.appearance-tiles label:has(:checked) :is(.appearance-picture, .appearance-swatch) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.appearance-tiles label:has(:focus-visible) :is(.appearance-picture, .appearance-swatch) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.appearance-options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border-radius: 2rem;
+  background: var(--surface);
+}
+
+.appearance-options label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  border-radius: 2rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.appearance-options label:has(:checked) {
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.appearance-options label:has(:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
 }
 
 .skip-link {
@@ -301,12 +518,12 @@
   }
 
   .site-header[data-home] .site-header-inner::before {
-    animation: navbar-gradient-in linear both;
+    animation: navbar-background-in linear both;
     animation-timeline: scroll(root block);
     animation-range: calc(82svh - 5rem) calc(100svh - 5rem);
   }
 
-  @keyframes navbar-gradient-in {
+  @keyframes navbar-background-in {
     from {
       opacity: 0;
     }
@@ -358,11 +575,14 @@
   min-height: 100svh;
   padding-block: 9.25rem 8rem;
   overflow: clip;
-  background: #d9d9d9;
+  background: var(--surface);
 }
 
-.dark .home-hero-aurora {
-  background: #262628;
+/* A scene draws its own background and its own fade into the page. It needs
+   open sky above it, so the text moves up. */
+.home-hero-aurora[data-scene] {
+  padding-block: 8rem 16rem;
+  background: var(--page);
 }
 
 /* Fades the panel into the page. A mask would have to be reapplied to every
@@ -397,11 +617,15 @@
   inset: 0;
   overflow: clip;
   pointer-events: none;
-  background: #d9d9d9 url("/images/hero-gradient-light.jpg") center / cover no-repeat;
+  background: var(--aurora-image) center / cover no-repeat;
 }
 
-.dark .aurora-background__visual {
-  background-image: url("/images/hero-gradient-dark.jpg");
+[data-scene] .aurora-background__visual {
+  background: none;
+}
+
+.home-hero-aurora[data-scene]::after {
+  content: none;
 }
 
 .aurora-background__gradient {
@@ -409,8 +633,10 @@
   inset: 0;
 }
 
+/* On top of each other, so one scene can fade into the next. */
 .aurora-background__gradient canvas {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
@@ -492,8 +718,8 @@
 }
 
 .button-primary {
-  background: #0071e3;
-  color: #fff;
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .text-link {
@@ -513,7 +739,7 @@
 /* Homepage hero sits on a monochrome silver gradient. Light mode keeps the
    default dark-on-light text; the button flips to ink/page in both themes. */
 .home-hero-aurora .hero-description {
-  color: rgb(29 29 31 / 72%);
+  color: color-mix(in srgb, var(--ink) 72%, transparent);
 }
 
 .button-quiet {
@@ -617,6 +843,7 @@
   object-fit: cover;
   border-radius: 0.375rem;
   background: var(--surface);
+  filter: var(--thumbnail-filter, none);
   transition: opacity 140ms ease;
 }
 
@@ -956,6 +1183,20 @@
   background: var(--page);
   color: var(--ink);
   color-scheme: dark;
+}
+
+:where([data-color="spice"]) .site-footer {
+  --page: #0b0503;
+  --ink: #f7e9d3;
+  --muted: #c4a88e;
+  --line: #3a2116;
+}
+
+:where([data-color="sea"]) .site-footer {
+  --page: #030b10;
+  --ink: #e6f1f0;
+  --muted: #98b1b7;
+  --line: #1c333e;
 }
 
 /* Pinning needs the whole footer to fit, or its top could never be reached. */
@@ -1334,7 +1575,7 @@
     color: var(--ink);
   }
 
-  .terminal-files a:hover, .markdown-source a:hover .markdown-address {
+  .appearance-options label:hover, .appearance-tiles label:hover, .terminal-files a:hover, .markdown-source a:hover .markdown-address {
     color: var(--ink);
   }
 
@@ -1343,7 +1584,7 @@
   }
 
   .button-primary:hover {
-    background: #0078ed;
+    background: var(--primary-hover);
   }
 
   .home-hero-aurora .button-primary:hover {
@@ -1753,12 +1994,24 @@
     transition: background-color 140ms ease;
   }
 
-  .text-link svg, .notes-preview-links svg {
+  .appearance-menu, .appearance-menu:popover-open {
+    transform: none;
+    transition-duration: 100ms;
+  }
+
+  @starting-style {
+    .appearance-menu:popover-open {
+      transform: none;
+    }
+  }
+
+  .text-link svg, .notes-preview-links svg, .appearance-picture, .appearance-swatch {
     transition: none;
   }
 
   .button:active:not(:focus-visible), .theme-toggle:active:not(:focus-visible),
-  .text-link:hover svg, .notes-preview-links a:hover svg {
+  .text-link:hover svg, .notes-preview-links a:hover svg,
+  .appearance-tiles label:active :is(.appearance-picture, .appearance-swatch) {
     transform: none;
   }
 
@@ -1792,10 +2045,6 @@
 
   .site-header-inner::after {
     display: none;
-  }
-
-  .site-header[data-home] .site-header-inner::before {
-    background-image: none;
   }
 }
 

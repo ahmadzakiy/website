@@ -3,20 +3,15 @@
 import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react"
-import { DarkModeToggle } from "./dark-mode-toggle"
+import { useEffect, useRef, useState } from "react"
+import { AppearanceMenu } from "./appearance-menu"
 
 const navigation = [
-  { href: "/work", label: "Work" },
+  { href: "/work", label: "Works" },
   { href: "/skills", label: "Skills" },
-  { href: "/notes", label: "Notes" },
   { href: "/agents", label: "Agents" },
-  { href: "/contact", label: "Contact" },
+  { href: "/notes", label: "Notes" },
 ]
-
-const AURORA_CENTER = 0.5
-const AURORA_X_RANGE = 220
-const AURORA_Y_RANGE = 72
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -24,29 +19,6 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const header = useRef<HTMLElement>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
-
-  const handleAuroraMove = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!onHome || event.pointerType === "touch") {
-      return
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return
-    }
-    const element = event.currentTarget
-    const rect = element.getBoundingClientRect()
-    if (rect.width === 0 || rect.height === 0) {
-      return
-    }
-    const x = (event.clientX - rect.left) / rect.width - AURORA_CENTER
-    const y = (event.clientY - rect.top) / rect.height - AURORA_CENTER
-    element.style.setProperty("--nav-aurora-x", `${(x * AURORA_X_RANGE).toFixed(1)}px`)
-    element.style.setProperty("--nav-aurora-y", `${(y * AURORA_Y_RANGE).toFixed(1)}px`)
-  }
-
-  const handleAuroraLeave = (event: ReactPointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.removeProperty("--nav-aurora-x")
-    event.currentTarget.style.removeProperty("--nav-aurora-y")
-  }
 
   useEffect(() => {
     if (!menuOpen) {
@@ -78,11 +50,7 @@ export default function Navbar() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <div
-        className="site-header-inner"
-        onPointerLeave={handleAuroraLeave}
-        onPointerMove={handleAuroraMove}
-      >
+      <div className="site-header-inner">
         <Link
           aria-label="Zakiy’s Website, home"
           className="site-brand"
@@ -124,7 +92,7 @@ export default function Navbar() {
             ))}
           </div>
         </nav>
-        <DarkModeToggle />
+        <AppearanceMenu />
       </div>
     </header>
   )

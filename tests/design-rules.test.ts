@@ -3,6 +3,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import type { AtRule } from "postcss"
+import { RAMPS } from "../src/components/ui/hero-scene.ts"
 import { declarations, parseCss, read, rulesIn, sourceFiles, where } from "./helpers.ts"
 
 const SITE_CSS = ["src/app/globals.css", "src/app/portfolio.css"]
@@ -21,6 +22,9 @@ const BUTTON_TAG = /<button/i
 const HEX_PAIR = /../g
 const NUMBER = /[\d.]+/g
 const MAX_CHROMA = 8
+const COLOR_THEME = /\[data-color="\w+"\] \.portfolio$/
+// WCAG AA for body text.
+const MIN_CONTRAST = 4.5
 
 const portfolio = parseCss("src/app/portfolio.css")
 
@@ -31,6 +35,19 @@ function chroma(color: string) {
     ? (wide.match(HEX_PAIR) ?? []).slice(0, 3).map((pair) => Number.parseInt(pair, 16))
     : (color.match(NUMBER) ?? []).slice(0, 3).map(Number)
   return Math.max(...channels) - Math.min(...channels)
+}
+
+function luminance(hex: string) {
+  const [r, g, b] = (hex.slice(1).match(HEX_PAIR) ?? []).map((pair) => {
+    const channel = Number.parseInt(pair, 16) / 255
+    return channel <= 0.040_45 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+function contrast(one: string, other: string) {
+  const [dark, light] = [luminance(one), luminance(other)].sort((a, b) => a - b)
+  return (light + 0.05) / (dark + 0.05)
 }
 
 const inReducedMotion = (rule: { parent?: unknown }) => {
@@ -100,7 +117,7 @@ test("the decorative hero background has no play/pause control", () => {
 })
 
 // 2026-12-15: "i like monochrome theme"
-test("hero and aurora colors are monochrome", () => {
+test("hero and aurora rules use color tokens or greys, never a fixed hue", () => {
   const rules = rulesIn(portfolio).filter((rule) => HERO_SELECTOR.test(rule.selector))
   assert.ok(rules.length > 0, "no hero rules found; update HERO_SELECTOR")
   const saturated = rules.flatMap((rule) =>
@@ -110,6 +127,38 @@ test("hero and aurora colors are monochrome", () => {
       .map((color) => `${where(rule)} → ${color}`),
   )
   assert.deepEqual(saturated, [])
+})
+
+test("text stays readable in every color a visitor can pick", () => {
+  const colors = rulesIn(portfolio).filter((rule) => COLOR_THEME.test(rule.selector))
+  assert.equal(colors.length, 4, "expected Spice and Sea, each in light and dark")
+  const faint = colors.flatMap((rule) => {
+    const tokens = new Map(declarations(rule).map(({ prop, value }) => [prop, value]))
+    return ["--ink", "--muted", "--blue"].flatMap((text) =>
+      ["--page", "--surface", "--card"]
+        .map((surface) => ({
+          pair: `${where(rule)} → ${text} on ${surface}`,
+          ratio: contrast(tokens.get(text) ?? "", tokens.get(surface) ?? ""),
+        }))
+        .filter(({ ratio }) => !(ratio >= MIN_CONTRAST))
+        .map(({ pair, ratio }) => `${pair}: ${ratio.toFixed(2)}`),
+    )
+  })
+  assert.deepEqual(faint, [])
+})
+
+test("the hero sky is the page color, so the hero never shows up as a box", () => {
+  const page = (selector: string) =>
+    rulesIn(portfolio)
+      .filter((rule) => rule.selector === selector)
+      .flatMap(declarations)
+      .find(({ prop }) => prop === "--page")?.value
+  for (const [color, { light, dark }] of Object.entries(RAMPS)) {
+    const theme = color === "mono" ? "" : `[data-color="${color}"]`
+    const darkSelector = theme ? `:where(.dark)${theme}` : ".dark"
+    assert.equal(light[0], page(`${theme} .portfolio`.trim()), `${color} light`)
+    assert.equal(dark[0], page(`${darkSelector} .portfolio`), `${color} dark`)
+  }
 })
 
 // 2026-12-15: "i dont like active menu or link with border bottom"

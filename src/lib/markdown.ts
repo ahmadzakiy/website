@@ -97,7 +97,7 @@ export const indexMarkdown = () =>
     "## Pages",
     list([
       `${link("Everything in one file", `${siteUrl}/llms-full.txt`)}: all the pages below`,
-      `${link("Work", `${siteUrl}/work.md`)}: roles, projects, tools, and education`,
+      `${link("Works", `${siteUrl}/work.md`)}: roles, projects, tools, and education`,
       `${link("Skills", `${siteUrl}/skills.md`)}: agent skills that you can install`,
       `${link("Notes", `${siteUrl}/notes.md`)}: articles, websites, and tools worth keeping`,
       `${link("Contact", `${siteUrl}/contact.md`)}: email and profiles`,
@@ -108,7 +108,7 @@ export const indexMarkdown = () =>
 export const fullMarkdown = (skills: Skills, notes: NotesData) =>
   `${blocks(intro, `Source: ${siteUrl}`, work, skillsSection(skills), notesSection(notes), contact)}\n`
 
-export const workMarkdown = () => page("Work", work)
+export const workMarkdown = () => page("Works", work)
 export const skillsMarkdown = (skills: Skills) => page("Skills", skillsSection(skills))
 export const notesMarkdown = (notes: NotesData) => page("Notes", notesSection(notes))
 export const contactMarkdown = () => page("Contact", contact)

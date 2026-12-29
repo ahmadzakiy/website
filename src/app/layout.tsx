@@ -67,7 +67,7 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_GTM_ID && (
           <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
         )}
-        <ThemeProvider defaultTheme="system" storageKey="website-theme">
+        <ThemeProvider>
           <SiteShell>{children}</SiteShell>
         </ThemeProvider>
       </body>
