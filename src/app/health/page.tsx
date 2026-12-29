@@ -1,3 +1,9 @@
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  robots: { index: false },
+}
+
 const GIT_COMMIT_SLICE_LENGTH = 8
 
 type BuildInfo = {

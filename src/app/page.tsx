@@ -5,7 +5,7 @@ import Link from "next/link"
 import ProjectShowcase from "@/components/project-showcase"
 import { Reveal, RevealGroup } from "@/components/reveal"
 import { AuroraBackground } from "@/components/ui/aurora-background"
-import { pixelDocsUrl, roles, summary } from "@/data/profile"
+import { pixelDocsUrl, profileJsonLd, roles, summary } from "@/data/profile"
 
 export const metadata: Metadata = {
   alternates: { types: { "text/markdown": "/llms.txt" } },
@@ -14,6 +14,11 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main id="main-content">
+      <script
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: our own data, and React would escape the quotes in JSON
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd).replace(/</g, "\\u003c") }}
+        type="application/ld+json"
+      />
       <section aria-labelledby="home-title" className="home-hero">
         <AuroraBackground className="home-hero-aurora">
           <div className="hero-identity">

@@ -15,6 +15,8 @@ Career facts, links and work descriptions live in `src/data/profile.ts`. Project
 
 AI agents read the same content as Markdown at `/llms.txt`, `/llms-full.txt` and `/work.md`, or from the page address with `Accept: text/markdown`. `src/lib/markdown.ts` builds it from the data files, so headlines and copy written directly in a page do not reach agents.
 
+Search engines read `/robots.txt`, `/sitemap.xml` and the `profileJsonLd` data on Home. Add a new page to the sitemap, or give it `robots: { index: false }`.
+
 ## Writing
 
 - The title is **Design Engineer**. "AI Product Builder" can describe a skill, never the headline.

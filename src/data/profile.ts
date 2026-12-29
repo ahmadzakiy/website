@@ -140,3 +140,23 @@ export const education = {
   degree: "Bachelor of Telecommunication Engineering",
   year: 2016,
 } as const
+
+// Tells search engines and agents who this site is about, as schema.org data.
+export const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: siteUrl,
+  mainEntity: {
+    "@type": "Person",
+    name: "Ahmad Zakiy",
+    alternateName: "Zakiy",
+    jobTitle: "Design Engineer",
+    description: summary,
+    url: siteUrl,
+    image: `${siteUrl}/zakiy.png`,
+    address: { "@type": "PostalAddress", addressLocality: "Jakarta", addressCountry: "ID" },
+    worksFor: { "@type": "Organization", name: roles[0].company },
+    alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
+    sameAs: socialLinks.map(({ href }) => href),
+  },
+}
