@@ -1,8 +1,9 @@
-// In the order the appearance menu shows them.
+// In the order the appearance menu shows them: the default first. Colors are in the order
+// of the scenes they belong to, and textures go from realistic to abstract.
 export const themes = ["system", "light", "dark"] as const
 export const colors = ["mono", "spice", "sea"] as const
-export const textures = ["glass", "grain", "dither"] as const
-export const styles = ["dune", "galaxy", "ocean"] as const
+export const textures = ["grain", "film", "dither", "ascii"] as const
+export const styles = ["galaxy", "dune", "ocean"] as const
 
 export type Theme = (typeof themes)[number]
 export type Color = (typeof colors)[number]

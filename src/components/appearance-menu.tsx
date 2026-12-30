@@ -1,9 +1,17 @@
 "use client"
 
-import { Monitor, Moon, Palette, Sun } from "lucide-react"
+import { Monitor, Moon, Palette, RotateCcw, Sun } from "lucide-react"
 import { type ReactNode, useId, useState } from "react"
 import { useScenePicture } from "@/hooks/use-scene-picture"
-import { type Appearance, colors, sceneColors, styles, textures, themes } from "@/lib/appearance"
+import {
+  type Appearance,
+  colors,
+  defaults,
+  sceneColors,
+  styles,
+  textures,
+  themes,
+} from "@/lib/appearance"
 import { useTheme } from "./theme-provider"
 
 const modes = {
@@ -12,7 +20,7 @@ const modes = {
   dark: { label: "Dark", Icon: Moon },
 }
 const colorLabels = { mono: "Mono", spice: "Spice", sea: "Sea" }
-const textureLabels = { glass: "Glass", grain: "Grain", dither: "Dither" }
+const textureLabels = { ascii: "ASCII", grain: "Grain", dither: "Dither", film: "Film" }
 const styleLabels = { dune: "Dune", galaxy: "Galaxy", ocean: "Ocean" }
 
 type TilesProps<Value extends string> = {
@@ -76,6 +84,11 @@ export function AppearanceMenu() {
   const id = useId()
   const modeName = useId()
   const look = { theme, color, texture, style }
+  const isDefault =
+    theme === defaults.theme &&
+    color === defaults.color &&
+    texture === defaults.texture &&
+    style === defaults.style
   return (
     <>
       <button aria-label="Appearance" className="theme-toggle" popoverTarget={id} type="button">
@@ -156,6 +169,16 @@ export function AppearanceMenu() {
             })}
           </div>
         </fieldset>
+        {/* Not `disabled`: the button would lose keyboard focus as soon as it is used. */}
+        <button
+          aria-disabled={isDefault}
+          className="appearance-reset"
+          onClick={() => setAppearance(defaults)}
+          type="button"
+        >
+          <RotateCcw aria-hidden="true" size={14} />
+          Reset to default
+        </button>
       </div>
     </>
   )

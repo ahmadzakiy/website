@@ -5,7 +5,7 @@ import Link from "next/link"
 import ProjectShowcase from "@/components/project-showcase"
 import { Reveal, RevealGroup } from "@/components/reveal"
 import { AuroraBackground } from "@/components/ui/aurora-background"
-import { pixelDocsUrl, profileJsonLd, roles, summary } from "@/data/profile"
+import { pixelDocsUrl, profileJsonLd, roles } from "@/data/profile"
 
 export const metadata: Metadata = {
   alternates: { types: { "text/markdown": "/llms.txt" } },
@@ -39,7 +39,6 @@ export default function Home() {
             <br />
             <span>for humans and agents.</span>
           </h1>
-          <p className="hero-description">{summary}</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#selected-work">
               See my work <ArrowDown aria-hidden="true" size={16} />
