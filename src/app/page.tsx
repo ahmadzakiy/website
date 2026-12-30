@@ -27,8 +27,7 @@ export default function Home() {
               className="hero-avatar"
               height={30}
               priority
-              src="/zakiy.png"
-              unoptimized
+              src="/images/avatar.webp"
               width={30}
             />
             <span>

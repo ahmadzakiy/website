@@ -1,7 +1,8 @@
 "use client"
 
 import { type ComponentProps, type ReactNode, useLayoutEffect, useRef } from "react"
-import { isDark, useTheme } from "@/components/theme-provider"
+import { useTheme } from "@/components/theme-provider"
+import { isDark } from "@/lib/appearance"
 import { cn } from "@/lib/utils"
 import { startHeroScene } from "./hero-scene"
 
@@ -17,9 +18,9 @@ export function AuroraBackground({ children, className, ...props }: AuroraBackgr
   const content = useRef<HTMLDivElement>(null)
   const gradient = useRef<HTMLDivElement>(null)
   const page = useRef("")
+  const shownStyle = useRef("")
 
   // Before paint, or the page shows one frame without the scene.
-  // Without WebGL 2 this leaves the gradient image in place.
   useLayoutEffect(() => {
     if (!(ready && root.current && gradient.current && content.current)) {
       return
@@ -28,12 +29,17 @@ export function AuroraBackground({ children, className, ...props }: AuroraBackgr
     // The page changes color at once, and so do keyboard users' scenes. Only a clicked
     // style or texture fades, so remove the scene that is still on its way out.
     const nextPage = `${color} ${theme}`
-    if (page.current !== nextPage || document.activeElement?.matches(":focus-visible")) {
+    const newPage = page.current !== nextPage
+    const keyboard = document.activeElement?.matches(":focus-visible")
+    if (newPage || keyboard) {
       gradient.current.replaceChildren()
     }
+    // The first scene, and a scene that brings its own color, have no old one to fade from.
+    if (newPage && shownStyle.current !== style && !keyboard) {
+      gradient.current.animate({ opacity: [0, 1] }, { duration: FADE_MS, easing: "ease" })
+    }
     page.current = nextPage
-    // Set first: it moves the text up, and the scene measures the room below it.
-    element.dataset.scene = style
+    shownStyle.current = style
     const stop = startHeroScene(gradient.current, {
       style,
       color,
@@ -42,14 +48,9 @@ export function AuroraBackground({ children, className, ...props }: AuroraBackgr
       content: content.current,
       still: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     })
-    if (!stop) {
-      element.removeAttribute("data-scene")
-      return
-    }
-    return () => {
-      element.removeAttribute("data-scene")
-      stop(FADE_MS)
-    }
+    // Loads the still picture. Visitors with a scene never download it.
+    element.toggleAttribute("data-still", !stop)
+    return stop && (() => stop(FADE_MS))
   }, [style, texture, color, theme, ready])
 
   return (

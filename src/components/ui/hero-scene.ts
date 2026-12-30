@@ -1,4 +1,4 @@
-import type { Color, Style, Texture } from "@/components/theme-provider"
+import type { Color, Style, Texture } from "@/lib/appearance"
 
 // Draws the Home hero: dunes under an open sky, a galaxy among stars, or a
 // robot in still water.
@@ -29,6 +29,11 @@ const MAX_SCALE = { dune: 1.5, galaxy: 2, ocean: 2 }
 const DITHER_CELL = 4
 const VERTEX_COUNT = 3
 const FRAME_MS = 15
+// Below 20 frames a second for this many frames in a row, the scene stops moving.
+const SLOW_FRAME_MS = 50
+const MAX_SLOW_FRAMES = 10
+// These draw on the processor. One frame then blocks the page for a third of a second.
+const SOFTWARE_RENDERER = /swiftshader|llvmpipe|basic render/i
 const MAX_STEP_MS = 50
 const MS_PER_SECOND = 1000
 const CHANNEL_MAX = 255
@@ -365,6 +370,18 @@ const HEX_CHANNEL = /[\da-f]{2}/gi
 const toChannels = (hex: string) =>
   (hex.match(HEX_CHANNEL) ?? []).map((channel) => Number.parseInt(channel, 16) / CHANNEL_MAX)
 
+// The browser flag alone misses some software renderers, so look at the name as well.
+function createContext(canvas: HTMLCanvasElement, still: boolean) {
+  const gl = canvas.getContext("webgl2", {
+    antialias: false,
+    failIfMajorPerformanceCaveat: true,
+    preserveDrawingBuffer: still,
+  })
+  const info = gl?.getExtension("WEBGL_debug_renderer_info")
+  const renderer = gl?.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
+  return SOFTWARE_RENDERER.test(renderer) ? null : gl
+}
+
 function createProgram(gl: WebGL2RenderingContext) {
   const program = gl.createProgram()
   for (const [type, source] of [
@@ -428,14 +445,14 @@ type HeroSceneOptions = {
 }
 
 // Returns a function that removes the scene, at once or with a fade. Returns undefined
-// without WebGL 2.
+// without WebGL 2 or without a graphics chip.
 export function startHeroScene(
   parent: HTMLElement,
   { style, color, texture, dark, content, still }: HeroSceneOptions,
 ) {
   const dither = texture === "dither"
   const canvas = document.createElement("canvas")
-  const gl = canvas.getContext("webgl2", { antialias: false, preserveDrawingBuffer: still })
+  const gl = createContext(canvas, still)
   const program = gl ? createProgram(gl) : undefined
   if (!(gl && program)) {
     return
@@ -464,6 +481,7 @@ export function startHeroScene(
   let visible = true
   let frame = 0
   let previous = 0
+  let slowFrames = 0
 
   const draw = (now: number) => {
     gl.uniform1f(time, now / MS_PER_SECOND)
@@ -494,13 +512,14 @@ export function startHeroScene(
       return
     }
     previous = now
-    const moving = push.step(Math.min(elapsed, MAX_STEP_MS))
+    slowFrames = elapsed > SLOW_FRAME_MS ? slowFrames + 1 : 0
+    const moving = push.step(Math.min(elapsed, MAX_STEP_MS)) || (style !== "dune" && !still)
     draw(now)
-    frame = moving || (style !== "dune" && !still) ? requestAnimationFrame(loop) : 0
+    frame = moving && slowFrames < MAX_SLOW_FRAMES ? requestAnimationFrame(loop) : 0
   }
 
   const wake = () => {
-    if (frame === 0) {
+    if (frame === 0 && slowFrames < MAX_SLOW_FRAMES) {
       frame = requestAnimationFrame(loop)
     }
   }

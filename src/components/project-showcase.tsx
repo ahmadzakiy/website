@@ -1,5 +1,3 @@
-"use client"
-
 import { type Project, projects } from "@/data/projects"
 import { Reveal, RevealGroup } from "./reveal"
 import WorkThumbnail from "./work-thumbnail"

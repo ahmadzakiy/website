@@ -7,6 +7,7 @@ import "./portfolio.css"
 
 import { ThemeProvider } from "@/components/theme-provider"
 import { siteUrl } from "@/data/profile"
+import { appearanceScript } from "@/lib/appearance"
 import { cn } from "@/lib/utils"
 
 const instrumentSerif = Instrument_Serif({
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
   description:
     "Ahmad Zakiy is a Design Engineer building the systems that help people and AI agents turn ideas into working software.",
   icons: {
-    icon: "/zakiy.png",
+    icon: "/icon.png",
     apple: "/zakiy.png",
   },
 }
@@ -55,7 +56,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    // The script changes <html> before React compares it.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: our own script, with no visitor input in it */}
+        <script dangerouslySetInnerHTML={{ __html: appearanceScript }} />
+      </head>
       <body
         className={cn(
           interSans.variable,

@@ -3,7 +3,8 @@
 import { Monitor, Moon, Palette, Sun } from "lucide-react"
 import { type ReactNode, useId, useState } from "react"
 import { useScenePicture } from "@/hooks/use-scene-picture"
-import { type Appearance, colors, styles, textures, themes, useTheme } from "./theme-provider"
+import { type Appearance, colors, sceneColors, styles, textures, themes } from "@/lib/appearance"
+import { useTheme } from "./theme-provider"
 
 const modes = {
   system: { label: "System", Icon: Monitor },
@@ -68,7 +69,7 @@ function Picture({ look, open, size }: PictureProps) {
   )
 }
 
-// Every picture is drawn with the visitor's other choices, so it shows what a click gives.
+// Every picture shows what a click gives: the visitor's other choices, or a scene's own color.
 export function AppearanceMenu() {
   const { theme, color, texture, style, setAppearance } = useTheme()
   const [open, setOpen] = useState(false)
@@ -88,13 +89,21 @@ export function AppearanceMenu() {
       >
         <Tiles
           legend="Scene"
-          onChange={(value) => setAppearance({ style: value })}
+          onChange={(value) => setAppearance({ style: value, color: sceneColors[value] })}
           options={styles}
           value={style}
         >
           {(option) => (
             <>
-              <Picture look={{ ...look, style: option }} open={open} size="style" />
+              <Picture
+                look={{
+                  ...look,
+                  style: option,
+                  color: option === style ? color : sceneColors[option],
+                }}
+                open={open}
+                size="style"
+              />
               {styleLabels[option]}
             </>
           )}

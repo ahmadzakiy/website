@@ -14,7 +14,7 @@ If a rule can be checked by a machine, add it there, not here.
 ## What the checks cannot tell you
 
 - Before changing UI, read [DESIGN.md](DESIGN.md) and the test names in `tests/design-rules.test.ts`.
-- The server cannot know the visitor's theme. Read it after mount, as `src/components/theme-provider.tsx` does, or hydration will mismatch.
+- The server cannot know the visitor's theme. The script in `src/lib/appearance.ts` sets the mode and the color before the page shows. Components read them after mount, as `src/components/theme-provider.tsx` does, or hydration will mismatch.
 - `src/sections/` is a rebuild of another site's page. It is not linted and does not follow this project's conventions.
 - `src/fancy/` holds experiments, not site components.
 

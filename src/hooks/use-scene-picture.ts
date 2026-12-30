@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
-import { type Appearance, isDark } from "@/components/theme-provider"
 import { startHeroScene } from "@/components/ui/hero-scene"
+import { type Appearance, isDark } from "@/lib/appearance"
 
 // Twice the size of a tile. Smaller, and the dither dots hide the dunes.
 const WIDTH = 336

@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
       "*.md": { condition: { query: "?raw" }, type: "text" },
     },
   },
+  // The Worker has no image optimizer: it sent every file as is, and without a cache time.
+  images: { unoptimized: true },
   // The site for AI agents: see src/lib/agent-files.ts.
   rewrites() {
     const markdown = [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }] as const

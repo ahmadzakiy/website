@@ -158,8 +158,7 @@ export default function DesignSystemPage() {
               alt=""
               className="hero-avatar"
               height={30}
-              src="/zakiy.png"
-              unoptimized
+              src="/images/avatar.webp"
               width={30}
             />
             <span>

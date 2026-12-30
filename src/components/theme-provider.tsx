@@ -1,25 +1,16 @@
 "use client"
 
 import { createContext, useContext, useEffect, useLayoutEffect, useState } from "react"
-
-// In the order the appearance menu shows them.
-export const themes = ["system", "light", "dark"] as const
-export const colors = ["mono", "spice", "sea"] as const
-export const textures = ["glass", "grain", "dither"] as const
-export const styles = ["dune", "galaxy", "ocean"] as const
-
-export type Theme = (typeof themes)[number]
-export type Color = (typeof colors)[number]
-export type Texture = (typeof textures)[number]
-export type Style = (typeof styles)[number]
-
-// Mode and color cover the whole site. Texture and style only draw the Home hero.
-export type Appearance = {
-  theme: Theme
-  color: Color
-  texture: Texture
-  style: Style
-}
+import {
+  type Appearance,
+  colors,
+  defaults,
+  isDark,
+  STORAGE_KEYS,
+  styles,
+  textures,
+  themes,
+} from "@/lib/appearance"
 
 type ThemeProviderState = Appearance & {
   // False until the saved choices are read. Before that, the values are the defaults.
@@ -27,26 +18,11 @@ type ThemeProviderState = Appearance & {
   setAppearance: (change: Partial<Appearance>) => void
 }
 
-const STORAGE_KEYS = {
-  theme: "website-theme",
-  color: "website-color",
-  texture: "website-texture",
-  style: "website-style",
-} as const
-
-// What a first-time visitor sees.
-const defaults: Appearance = { theme: "system", color: "mono", texture: "grain", style: "galaxy" }
-
 const ThemeProviderContext = createContext<ThemeProviderState>({
   ...defaults,
   ready: false,
   setAppearance: () => null,
 })
-
-// Only call this in the browser.
-export const isDark = (theme: Theme) =>
-  theme === "dark" ||
-  (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
 
 function store(key: string, value: string) {
   try {
@@ -105,12 +81,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     },
   }
 
-  // Don't render children until mounted to prevent hydration mismatch
-  return (
-    <ThemeProviderContext.Provider value={value}>
-      <div style={{ visibility: mounted ? "visible" : "hidden" }}>{children}</div>
-    </ThemeProviderContext.Provider>
-  )
+  return <ThemeProviderContext.Provider value={value}>{children}</ThemeProviderContext.Provider>
 }
 
 export const useTheme = () => useContext(ThemeProviderContext)

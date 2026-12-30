@@ -10,7 +10,7 @@
   --primary: #0071e3;
   --primary-hover: #0078ed;
   --on-primary: #fff;
-  --aurora-image: url("/images/hero-gradient-light.jpg");
+  --hero-still: url("/images/hero-galaxy-mono-light.avif");
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* Half the navbar's height. The hero aurora docks into the same shape. */
   --nav-radius: 2.0625rem;
@@ -32,7 +32,7 @@
   --line: #36373d;
   --blue: #78b7ff;
   --glass: rgb(30 31 35 / 88%);
-  --aurora-image: url("/images/hero-gradient-dark.jpg");
+  --hero-still: url("/images/hero-galaxy-mono-dark.avif");
   color-scheme: dark;
 }
 
@@ -47,7 +47,7 @@
   --line: #d3c09c;
   --blue: #a63c14;
   --glass: rgb(240 231 211 / 82%);
-  --aurora-image: url("/images/hero-gradient-spice-light.jpg");
+  --hero-still: url("/images/hero-galaxy-spice-light.avif");
   --thumbnail-filter: sepia(85%) saturate(170%) hue-rotate(-14deg);
 }
 
@@ -60,7 +60,7 @@
   --line: #4a2c1d;
   --blue: #ec9040;
   --glass: rgb(34 19 13 / 88%);
-  --aurora-image: url("/images/hero-gradient-spice-dark.jpg");
+  --hero-still: url("/images/hero-galaxy-spice-dark.avif");
 }
 
 [data-color="sea"] .portfolio {
@@ -72,7 +72,7 @@
   --line: #c5d5d4;
   --blue: #0b6a86;
   --glass: rgb(238 243 241 / 82%);
-  --aurora-image: url("/images/hero-gradient-sea-light.jpg");
+  --hero-still: url("/images/hero-galaxy-sea-light.avif");
   --thumbnail-filter: sepia(100%) saturate(110%) hue-rotate(150deg);
 }
 
@@ -85,7 +85,7 @@
   --line: #27414d;
   --blue: #6cc3d6;
   --glass: rgb(15 32 41 / 88%);
-  --aurora-image: url("/images/hero-gradient-sea-dark.jpg");
+  --hero-still: url("/images/hero-galaxy-sea-dark.avif");
 }
 
 :is([data-color="spice"], [data-color="sea"]) .portfolio {
@@ -573,42 +573,10 @@
   align-items: center;
   justify-content: center;
   min-height: 100svh;
-  padding-block: 9.25rem 8rem;
-  overflow: clip;
-  background: var(--surface);
-}
-
-/* A scene draws its own background and its own fade into the page. It needs
-   open sky above it, so the text moves up. */
-.home-hero-aurora[data-scene] {
+  /* The scene needs open sky above it, so the text sits high. */
   padding-block: 8rem 16rem;
+  overflow: clip;
   background: var(--page);
-}
-
-/* Fades the panel into the page. A mask would have to be reapplied to every
-   frame of the live canvas. The stops follow an S-curve (smootherstep): a fade
-   that starts at full slope shows up as a straight line across the aurora. */
-.home-hero-aurora::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 0;
-  height: 40%;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    color-mix(in srgb, var(--page) 1%, transparent) 10%,
-    color-mix(in srgb, var(--page) 6%, transparent) 20%,
-    color-mix(in srgb, var(--page) 16%, transparent) 30%,
-    color-mix(in srgb, var(--page) 32%, transparent) 40%,
-    color-mix(in srgb, var(--page) 50%, transparent) 50%,
-    color-mix(in srgb, var(--page) 68%, transparent) 60%,
-    color-mix(in srgb, var(--page) 84%, transparent) 70%,
-    color-mix(in srgb, var(--page) 94%, transparent) 80%,
-    color-mix(in srgb, var(--page) 99%, transparent) 90%,
-    var(--page)
-  );
-  pointer-events: none;
 }
 
 .aurora-background__visual {
@@ -617,15 +585,18 @@
   inset: 0;
   overflow: clip;
   pointer-events: none;
-  background: var(--aurora-image) center / cover no-repeat;
 }
 
-[data-scene] .aurora-background__visual {
-  background: none;
-}
-
-.home-hero-aurora[data-scene]::after {
-  content: none;
+/* The still galaxy, for visitors without a scene. It has the size and the place that
+   hero-scene.ts gives the live one. --unit is the shader's unit: the room below the
+   text is 0.47 of it. --disc is the radius of the galaxy. */
+.home-hero-aurora[data-still] .aurora-background__visual {
+  --unit: calc(max(16rem, 50svh - 8rem) / 0.47);
+  --disc: clamp(0.46 * var(--unit), 70vw, 1.2 * var(--unit));
+  background:
+    linear-gradient(to top, var(--page), transparent calc(0.17 * var(--unit))),
+    var(--hero-still) center bottom calc(0.33 * var(--unit) - 0.6 * var(--disc)) /
+      calc(2.4 * var(--disc)) auto no-repeat;
 }
 
 .aurora-background__gradient {
@@ -821,6 +792,28 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem 2.5rem;
+}
+
+/* Fades in and rises until its top edge reaches the middle of the screen. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    /* Without a duration, Chrome finishes paired scroll animations at once. */
+    animation: reveal-fade 1ms linear both, reveal-rise 1ms linear both;
+    animation-timeline: view();
+    animation-range: cover 0px cover 22.5svh, cover 0px cover 50svh;
+  }
+
+  @keyframes reveal-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes reveal-rise {
+    from {
+      transform: translateY(28px);
+    }
+  }
 }
 
 .work-card {
@@ -1753,10 +1746,6 @@
     }
   }
 
-  .home-hero-aurora {
-    padding-block: 7.5rem 5.5rem;
-  }
-
   .hero-identity {
     font-size: 0.6875rem;
     margin-bottom: 1.5rem;
@@ -1979,6 +1968,10 @@
   .site-header[data-home] .site-header-inner::after {
     animation: none;
     opacity: 0;
+  }
+
+  .reveal {
+    animation: none;
   }
 
   .site-navigation-links {
