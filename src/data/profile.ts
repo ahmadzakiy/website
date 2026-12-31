@@ -18,6 +18,9 @@ export const background =
 
 export const email = "in.zakiy@gmail.com"
 
+// The PDF has its own copy of the facts below. CONTENT.md says how to update it.
+export const cvPath = "/ahmad-zakiy-cv.pdf"
+
 export const socialLinks = [
   { label: "GitHub", href: "https://github.com/ahmadzakiy" },
   { label: "LinkedIn", href: "https://linkedin.com/in/ahmadzakiy" },

@@ -31,7 +31,7 @@ The repo holds no secrets. `NEXT_PUBLIC_` values are public by design, so never 
 - **Text from outside becomes HTML.** React escapes the skills. `dangerouslySetInnerHTML` appears three times: the script from `src/lib/appearance.ts`, the JSON-LD on Home, and the icons on `/instantly` from `src/sections/footer/footer-data.json`. All three hold only text from this repo, and the JSON-LD escapes `<`.
 - **A saved appearance setting is wrong or hostile.** The script accepts only known values. A test checks this.
 - **An odd address reaches the Markdown route.** `findAgentFile` in `src/lib/agent-files.ts` serves only the names in its list.
-- **Private facts leak.** A test looks for phone numbers in `src/` and `CONTENT.md`. It does not scan these docs.
+- **Private facts leak.** Tests look for phone numbers in `src/` and `CONTENT.md`, and for phone links in the PDFs in `public/`. They do not scan these docs or the text inside a PDF.
 
 ## Accepted risks
 

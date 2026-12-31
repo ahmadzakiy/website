@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import CopyForAi from "@/components/copy-for-ai"
 import ProjectShowcase from "@/components/project-showcase"
-import { background, education, roles, toolkit } from "@/data/profile"
+import { background, cvPath, education, roles, toolkit } from "@/data/profile"
 import { projects } from "@/data/projects"
 
 export const metadata: Metadata = {
@@ -27,6 +27,15 @@ export default function WorkPage() {
         </h1>
         <p>{background}</p>
         <div className="page-actions">
+          <a
+            className="button button-quiet"
+            href={cvPath}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            View CV <ArrowUpRight aria-hidden="true" size={16} />
+            <span className="sr-only">PDF, opens in a new tab</span>
+          </a>
           <CopyForAi href="/llms-full.txt" />
           <Link className="text-link" href="/agents">
             View as an agent <ArrowRight aria-hidden="true" size={17} />

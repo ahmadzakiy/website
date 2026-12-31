@@ -14,6 +14,8 @@ Career facts, links and work descriptions live in `src/data/profile.ts`. Project
 | For agents (`/agents`) | What does an AI agent read here? Linked from the navbar and Works. The footer link opens `/llms-full.txt` directly. |
 | Design system (`/design-system`) | How is this site built, and what does it look like? Linked from the navbar. Agents get `docs/DESIGN.md` at `/design.md`. |
 
+“View CV” on Works opens `public/ahmad-zakiy-cv.pdf`, which has its own copy of the career facts. When `src/data/profile.ts` changes, ask the owner for the CV source, because it is not in this repo. Remove the phone number before you make the PDF.
+
 AI agents read the same content as Markdown at `/llms.txt`, `/llms-full.txt` and `/work.md`, or from the page address with `Accept: text/markdown`. `src/lib/markdown.ts` builds it from the data files, so headlines and copy written directly in a page do not reach agents.
 
 Search engines read `/robots.txt`, `/sitemap.xml` and the `profileJsonLd` data on Home. Add a new page to the sitemap, or give it `robots: { index: false }`.

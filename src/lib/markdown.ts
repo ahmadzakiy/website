@@ -2,6 +2,7 @@ import type { NotesData } from "@/data/notes"
 import { sourceUrl } from "../data/design-system.ts"
 import {
   background,
+  cvPath,
   education,
   email,
   roles,
@@ -55,6 +56,7 @@ const work = blocks(
   list(toolkit.map(({ area, skills }) => `**${area}:** ${skills}`)),
   "## Education",
   `${education.degree}, ${education.school}, ${education.year}`,
+  link("The same work history as a PDF", `${siteUrl}${cvPath}`),
 )
 
 const skillsSection = (skills: Skills) =>

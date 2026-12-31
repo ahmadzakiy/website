@@ -1,9 +1,9 @@
 import assert from "node:assert/strict"
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { test } from "node:test"
 import { notesData } from "../src/data/notes.ts"
-import { roles } from "../src/data/profile.ts"
+import { cvPath, roles } from "../src/data/profile.ts"
 import { projects } from "../src/data/projects.ts"
 import { read, sourceFiles } from "./helpers.ts"
 
@@ -60,6 +60,19 @@ test("no phone number is published", () => {
   const files = [...sourceFiles("src", [".ts", ".tsx"]), "CONTENT.md"]
   assert.deepEqual(
     files.filter((path) => PHONE_NUMBER.test(read(path))),
+    [],
+  )
+})
+
+// The text in a PDF is compressed, but its links are not. The full CV links its phone
+// number, so this fails when the full CV replaces the public one.
+test("the public CV exists, and no public PDF links a phone number", () => {
+  const pdfs = readdirSync("public", { recursive: true, encoding: "utf8" }).filter((path) =>
+    path.endsWith(".pdf"),
+  )
+  assert.ok(pdfs.includes(cvPath.slice(1)), `public${cvPath} is missing`)
+  assert.deepEqual(
+    pdfs.filter((path) => readFileSync(join("public", path)).includes("tel:")),
     [],
   )
 })
