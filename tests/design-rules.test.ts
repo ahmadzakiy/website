@@ -95,6 +95,24 @@ test("html and body never become scroll containers", () => {
   assert.deepEqual(offenders.map(where), [])
 })
 
+// Safari on iPhone paints the area behind its toolbar in the color of whatever is pinned
+// to the bottom, so a pinned footer put a black bar under every page.
+test("the footer is pinned on wide screens only", () => {
+  const pinned = rulesIn(portfolio).filter(
+    (rule) =>
+      rule.selectors.some((selector) => selector.endsWith(".site-footer")) &&
+      declarations(rule).some(
+        ({ prop, value }) => prop === "position" && ["sticky", "fixed"].includes(value),
+      ),
+  )
+  assert.ok(pinned.length > 0, "no pinned footer rule found")
+  const onPhones = pinned.filter((rule) => {
+    const media = rule.parent as AtRule | undefined
+    return !media?.params?.includes("min-width: 641px")
+  })
+  assert.deepEqual(onPhones.map(where), [])
+})
+
 // 2026-11-18: "i like quiet" — keep attention on the content.
 test("no looping decorative animation in site CSS", () => {
   const loops = SITE_CSS.flatMap((path) => rulesIn(parseCss(path))).filter((rule) =>

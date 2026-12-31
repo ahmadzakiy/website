@@ -1206,8 +1206,10 @@
   --line: #1c333e;
 }
 
-/* Pinning needs the whole footer to fit, or its top could never be reached. */
-@media (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+/* Pinning needs the whole footer to fit, or its top could never be reached. Phones do
+   not pin it: Safari paints the area behind its toolbar in the color of whatever is
+   pinned to the bottom, which put a black bar under every page. */
+@media (min-width: 641px) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
   .site-footer {
     position: sticky;
     bottom: 0;
@@ -2247,6 +2249,9 @@
 @supports (position-area: block-end) {
   .ds-preview .appearance-menu {
     inset: auto;
+    /* Safari only tries the other side when the menu overflows this one. The limit in
+       dvh always fits on the larger side, so a short screen never cuts the menu off. */
+    min-height: min(16rem, 35dvh);
     max-height: calc(100% - 1rem);
     margin: 0.5rem 0;
     position-area: block-end span-inline-end;
