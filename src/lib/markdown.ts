@@ -1,4 +1,5 @@
 import type { NotesData } from "@/data/notes"
+import { sourceUrl } from "../data/design-system.ts"
 import {
   background,
   education,
@@ -17,6 +18,8 @@ import { type listSkills, skillsRepo, skillsRepoUrl } from "./skills.ts"
 
 type Skills = ReturnType<typeof listSkills>
 
+const DOC_TITLE = /^# .*\n+/
+const REPO_LINK = /\]\(\.\.\/([^)]+)\)/g
 const LINK_TEXT_SPECIALS = /[[\]\\]/g
 
 const list = (items: readonly string[]) => items.map((item) => `- ${item}`).join("\n")
@@ -96,10 +99,11 @@ export const indexMarkdown = () =>
     intro,
     "## Pages",
     list([
-      `${link("Everything in one file", `${siteUrl}/llms-full.txt`)}: all the pages below`,
+      `${link("Everything in one file", `${siteUrl}/llms-full.txt`)}: work, skills, notes, and contact`,
       `${link("Works", `${siteUrl}/work.md`)}: roles, projects, tools, and education`,
       `${link("Skills", `${siteUrl}/skills.md`)}: agent skills that you can install`,
       `${link("Notes", `${siteUrl}/notes.md`)}: articles, websites, and tools worth keeping`,
+      `${link("Design system", `${siteUrl}/design.md`)}: how this site looks, reads, and behaves`,
       `${link("Contact", `${siteUrl}/contact.md`)}: email and profiles`,
     ]),
     contact,
@@ -111,4 +115,13 @@ export const fullMarkdown = (skills: Skills, notes: NotesData) =>
 export const workMarkdown = () => page("Works", work)
 export const skillsMarkdown = (skills: Skills) => page("Skills", skillsSection(skills))
 export const notesMarkdown = (notes: NotesData) => page("Notes", notesSection(notes))
+// Takes the text of docs/DESIGN.md. Its links to other files only work inside the repo.
+export const designMarkdown = (doc: string) =>
+  page(
+    "Design system",
+    doc
+      .trim()
+      .replace(DOC_TITLE, "")
+      .replace(REPO_LINK, (_, path) => `](${sourceUrl(path)})`),
+  )
 export const contactMarkdown = () => page("Contact", contact)

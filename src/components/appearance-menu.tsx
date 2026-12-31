@@ -78,10 +78,8 @@ function Picture({ look, open, size }: PictureProps) {
 }
 
 // Every picture shows what a click gives: the visitor's other choices, or a scene's own color.
-export function AppearanceMenu() {
+export function AppearanceChoices({ visible }: { visible: boolean }) {
   const { theme, color, texture, style, setAppearance } = useTheme()
-  const [open, setOpen] = useState(false)
-  const id = useId()
   const modeName = useId()
   const look = { theme, color, texture, style }
   const isDefault =
@@ -91,94 +89,104 @@ export function AppearanceMenu() {
     style === defaults.style
   return (
     <>
+      <Tiles
+        legend="Scene"
+        onChange={(value) => setAppearance({ style: value, color: sceneColors[value] })}
+        options={styles}
+        value={style}
+      >
+        {(option) => (
+          <>
+            <Picture
+              look={{
+                ...look,
+                style: option,
+                color: option === style ? color : sceneColors[option],
+              }}
+              open={visible}
+              size="style"
+            />
+            {styleLabels[option]}
+          </>
+        )}
+      </Tiles>
+      <Tiles
+        legend="Texture"
+        onChange={(value) => setAppearance({ texture: value })}
+        options={textures}
+        value={texture}
+      >
+        {(option) => (
+          <>
+            <Picture look={{ ...look, texture: option }} open={visible} size="texture" />
+            {textureLabels[option]}
+          </>
+        )}
+      </Tiles>
+      <Tiles
+        legend="Color"
+        onChange={(value) => setAppearance({ color: value })}
+        options={colors}
+        value={color}
+      >
+        {(option) => (
+          <>
+            <span aria-hidden="true" className="appearance-swatch" data-swatch={option} />
+            {colorLabels[option]}
+          </>
+        )}
+      </Tiles>
+      <fieldset>
+        <legend>Mode</legend>
+        <div className="appearance-options">
+          {themes.map((option) => {
+            const { label, Icon } = modes[option]
+            return (
+              <label key={option}>
+                <input
+                  checked={option === theme}
+                  className="sr-only"
+                  name={modeName}
+                  onChange={() => setAppearance({ theme: option })}
+                  type="radio"
+                  value={option}
+                />
+                <Icon aria-hidden="true" size={14} />
+                {label}
+              </label>
+            )
+          })}
+        </div>
+      </fieldset>
+      {/* Not `disabled`: the button would lose keyboard focus as soon as it is used. */}
+      <button
+        aria-disabled={isDefault}
+        className="appearance-reset"
+        onClick={() => setAppearance(defaults)}
+        type="button"
+      >
+        <RotateCcw aria-hidden="true" size={14} />
+        Reset to default
+      </button>
+    </>
+  )
+}
+
+export function AppearanceMenu() {
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  return (
+    <>
       <button aria-label="Appearance" className="theme-toggle" popoverTarget={id} type="button">
         <Palette aria-hidden="true" size={17} />
       </button>
       <div
-        className="appearance-menu"
+        className="appearance-choices appearance-menu"
         id={id}
         onToggle={(event) => setOpen(event.newState === "open")}
         popover="auto"
       >
-        <Tiles
-          legend="Scene"
-          onChange={(value) => setAppearance({ style: value, color: sceneColors[value] })}
-          options={styles}
-          value={style}
-        >
-          {(option) => (
-            <>
-              <Picture
-                look={{
-                  ...look,
-                  style: option,
-                  color: option === style ? color : sceneColors[option],
-                }}
-                open={open}
-                size="style"
-              />
-              {styleLabels[option]}
-            </>
-          )}
-        </Tiles>
-        <Tiles
-          legend="Texture"
-          onChange={(value) => setAppearance({ texture: value })}
-          options={textures}
-          value={texture}
-        >
-          {(option) => (
-            <>
-              <Picture look={{ ...look, texture: option }} open={open} size="texture" />
-              {textureLabels[option]}
-            </>
-          )}
-        </Tiles>
-        <Tiles
-          legend="Color"
-          onChange={(value) => setAppearance({ color: value })}
-          options={colors}
-          value={color}
-        >
-          {(option) => (
-            <>
-              <span aria-hidden="true" className="appearance-swatch" data-swatch={option} />
-              {colorLabels[option]}
-            </>
-          )}
-        </Tiles>
-        <fieldset>
-          <legend>Mode</legend>
-          <div className="appearance-options">
-            {themes.map((option) => {
-              const { label, Icon } = modes[option]
-              return (
-                <label key={option}>
-                  <input
-                    checked={option === theme}
-                    className="sr-only"
-                    name={modeName}
-                    onChange={() => setAppearance({ theme: option })}
-                    type="radio"
-                    value={option}
-                  />
-                  <Icon aria-hidden="true" size={14} />
-                  {label}
-                </label>
-              )
-            })}
-          </div>
-        </fieldset>
-        {/* Not `disabled`: the button would lose keyboard focus as soon as it is used. */}
-        <button
-          aria-disabled={isDefault}
-          className="appearance-reset"
-          onClick={() => setAppearance(defaults)}
-          type="button"
-        >
-          <RotateCcw aria-hidden="true" size={14} />
-          Reset to default
-        </button>
+        <AppearanceChoices visible={open} />
       </div>
     </>
   )

@@ -17,9 +17,10 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/llms.txt", destination: "/md/index" },
         { source: "/llms-full.txt", destination: "/md/full" },
-        { source: "/:page(work|skills|notes|contact).md", destination: "/md/:page" },
+        { source: "/:page(work|skills|notes|contact|design).md", destination: "/md/:page" },
         { source: "/", destination: "/md/index", has: [...markdown] },
         { source: "/agents", destination: "/md/index", has: [...markdown] },
+        { source: "/design-system", destination: "/md/design", has: [...markdown] },
         {
           source: "/:page(work|skills|notes|contact)",
           destination: "/md/:page",

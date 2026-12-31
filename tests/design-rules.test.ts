@@ -1,4 +1,4 @@
-// Executable half of DESIGN.md. Each test name is the rule; the comment is the
+// Executable half of docs/DESIGN.md. Each test name is the rule; the comment is the
 // owner's reason. Change a rule here only when the owner asks for it.
 import assert from "node:assert/strict"
 import { test } from "node:test"

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { startHeroScene } from "@/components/ui/hero-scene"
 import { type Appearance, isDark } from "@/lib/appearance"
 
@@ -19,15 +19,26 @@ function drawScene({ style, texture, color }: Appearance, dark: boolean) {
   return picture
 }
 
-// One still frame of the real hero, drawn with the same shader.
+// One still frame of the real hero, drawn with the same shader. Each picture is drawn in a
+// task of its own, so the browser can answer the visitor between two pictures.
 export function useScenePicture({ theme, style, texture, color }: Appearance, enabled: boolean) {
   const [picture, setPicture] = useState<string>()
+  const drawn = useRef("")
 
   useEffect(() => {
     if (!enabled) {
       return
     }
-    setPicture(drawScene({ theme, style, texture, color }, isDark(theme)))
+    const dark = isDark(theme)
+    const look = `${style} ${texture} ${color} ${dark}`
+    if (drawn.current === look) {
+      return
+    }
+    const timer = setTimeout(() => {
+      setPicture(drawScene({ theme, style, texture, color }, dark))
+      drawn.current = look
+    })
+    return () => clearTimeout(timer)
   }, [theme, style, texture, color, enabled])
 
   return picture

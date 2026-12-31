@@ -1,9 +1,11 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
+import type { NotesData } from "../src/data/notes.ts"
 import { background, education, roles, siteUrl, summary, toolkit } from "../src/data/profile.ts"
 import { projects } from "../src/data/projects.ts"
 import {
   contactMarkdown,
+  designMarkdown,
   fullMarkdown,
   indexMarkdown,
   notesMarkdown,
@@ -19,7 +21,7 @@ const EMPTY_VALUE = /undefined|null|\[object/
 const skills = [
   { name: "audit", description: "Audit the docs.", version: undefined, href: "https://x.test/a" },
 ]
-const notes = {
+const notes: NotesData = {
   articles: [{ title: "Arrays [and lists]", href: "https://x.test/b" }],
   websites: [{ title: "A site", href: "https://x.test/c" }],
   tools: [],
@@ -31,6 +33,7 @@ const all = {
   work: workMarkdown(),
   skills: skillsMarkdown(skills),
   notes: notesMarkdown(notes),
+  design: designMarkdown(read("docs/DESIGN.md")),
   contact: contactMarkdown(),
 }
 
@@ -79,7 +82,7 @@ test("each page listed in llms.txt has a rewrite and a file", () => {
   const files = [...all.index.matchAll(LINK)]
     .map(([, href]) => href)
     .filter((href) => href.startsWith(siteUrl))
-  assert.equal(files.length, 5)
+  assert.equal(files.length, 6)
   for (const file of files.map((href) => href.slice(siteUrl.length + 1))) {
     const page = file === "llms-full.txt" ? "full" : file.replace(".md", "")
     assert.ok(agentFiles.includes(`"${file}"`), `${file} is not in agentFiles`)

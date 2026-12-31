@@ -1,19 +1,31 @@
 # Agent instructions
 
-Run `pnpm check` before calling work done. It lints, type-checks and tests, and it is the source of truth for project rules:
+The portfolio of Ahmad Zakiy at ahmadzakiy.com, for people and for AI agents. Next.js on Cloudflare Workers, with plain CSS in `src/app/portfolio.css`.
 
-| Rules | Defined in |
+## Commands
+
+| To | Run |
 | --- | --- |
-| Code style, accessibility, imports, file names | `biome.json` (extends Ultracite) |
-| Data shapes | `src/data/projects.ts`, `src/data/profile.ts` |
-| Motion, color and interaction | `tests/design-rules.test.ts` |
-| Content, assets, environment variables | `tests/content.test.ts` |
+| Install, with the git hooks | `pnpm install` |
+| Start the site on port 9000 | `pnpm dev` |
+| Lint, type-check and test | `pnpm check` |
+| Run the tests only | `pnpm test` |
+| Fix lint and format | `pnpm lint` and `pnpm format` |
+| Build and preview the Worker | `pnpm cf:preview` |
 
-If a rule can be checked by a machine, add it there, not here.
+Run `pnpm check` before calling work done. It is the source of truth for project rules: read the test names in `tests/` and the restricted imports in `biome.json`. If a rule can be checked by a machine, add it there, not here.
 
-## What the checks cannot tell you
+## Which doc to read
 
-- Before changing UI, read [DESIGN.md](DESIGN.md) and the test names in `tests/design-rules.test.ts`.
+- [docs/PRODUCT.md](docs/PRODUCT.md) before you add a page or feature, or when two good options conflict.
+- [docs/DESIGN.md](docs/DESIGN.md) before you change UI, motion or the hero.
+- [docs/SECURITY.md](docs/SECURITY.md) before you change data access, scripts, workflows, dependencies or anything that takes input.
+- [CONTENT.md](CONTENT.md) before you write or move copy.
+
+## What the code does not tell you
+
+- Every push to `main` deploys to the live site.
+- Facts belong in `src/data/`. Copy written directly in a page does not reach AI agents.
 - The server cannot know the visitor's theme. The script in `src/lib/appearance.ts` sets the mode and the color before the page shows. Components read them after mount, as `src/components/theme-provider.tsx` does, or hydration will mismatch.
 - `src/sections/` is a rebuild of another site's page. It is not linted and does not follow this project's conventions.
 - `src/fancy/` holds experiments, not site components.

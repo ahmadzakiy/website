@@ -49,8 +49,8 @@ export default function JakartaClock() {
   }, [])
 
   return (
-    <span suppressHydrationWarning>
-      {isLoading ? <ScrambleText scrambleSpeed={100} text="00:00:00" /> : time}
+    <span className="jakarta-clock" suppressHydrationWarning>
+      Jakarta {isLoading ? <ScrambleText scrambleSpeed={100} text="00:00:00" /> : time}
     </span>
   )
 }

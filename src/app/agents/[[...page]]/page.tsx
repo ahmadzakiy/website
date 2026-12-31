@@ -6,7 +6,7 @@ import MarkdownSource from "@/components/markdown-source"
 import { siteUrl } from "@/data/profile"
 import { agentFiles, findAgentFile } from "@/lib/agent-files"
 
-export const revalidate = 0
+export const dynamicParams = false
 export const metadata: Metadata = {
   title: "For agents — Ahmad Zakiy",
   description:
@@ -14,13 +14,16 @@ export const metadata: Metadata = {
   alternates: { types: { "text/markdown": "/llms.txt" } },
 }
 
+export const generateStaticParams = () =>
+  Object.keys(agentFiles).map((name) => ({ page: name === "index" ? [] : [name] }))
+
 export default async function AgentsPage({ params }: { params: Promise<{ page?: string[] }> }) {
   const { page = ["index"] } = await params
   const found = page.length === 1 ? findAgentFile(page[0]) : undefined
   if (!found) {
     notFound()
   }
-  const text = await found.read()
+  const text = found.read()
   return (
     <main className="agents-page interior-page page-width" id="main-content">
       <header className="agents-header">

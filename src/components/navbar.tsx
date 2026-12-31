@@ -11,6 +11,7 @@ const navigation = [
   { href: "/skills", label: "Skills" },
   { href: "/agents", label: "Agents" },
   { href: "/notes", label: "Notes" },
+  { href: "/design-system", label: "Design system" },
 ]
 
 export default function Navbar() {

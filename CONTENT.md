@@ -1,6 +1,6 @@
 # Site content
 
-Career facts, links and work descriptions live in `src/data/profile.ts`. Project cards live in `src/data/projects.ts`. Page headlines live in the pages.
+Career facts, links and work descriptions live in `src/data/profile.ts`. Project cards live in `src/data/projects.ts`. Notes live in `src/data/notes.ts`. Page headlines live in the pages.
 
 ## Structure
 
@@ -12,6 +12,7 @@ Career facts, links and work descriptions live in `src/data/profile.ts`. Project
 | Notes | What do they read and use? |
 | Contact | How do I reach them? |
 | For agents (`/agents`) | What does an AI agent read here? Linked from the navbar and Works. The footer link opens `/llms-full.txt` directly. |
+| Design system (`/design-system`) | How is this site built, and what does it look like? Linked from the navbar. Agents get `docs/DESIGN.md` at `/design.md`. |
 
 AI agents read the same content as Markdown at `/llms.txt`, `/llms-full.txt` and `/work.md`, or from the page address with `Accept: text/markdown`. `src/lib/markdown.ts` builds it from the data files, so headlines and copy written directly in a page do not reach agents.
 

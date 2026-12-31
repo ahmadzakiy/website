@@ -26,7 +26,7 @@
             "patterns": [
               {
                 "group": ["lenis", "lenis/**"],
-                "message": "Scrolling is native. See DESIGN.md."
+                "message": "Scrolling is native. See docs/DESIGN.md."
               },
               {
                 "group": ["../**", "!**/package.json"],

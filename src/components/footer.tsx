@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
+import { useEffect, useRef } from "react"
+import JakartaClock from "@/components/jakarta-clock"
 import { email, socialLinks } from "@/data/profile"
 
 const links = [
@@ -7,6 +9,22 @@ const links = [
   ...socialLinks,
   { label: "For agents", href: "/llms-full.txt" },
 ]
+
+// The HTML holds the year of the last build, which can be over. React keeps that text while
+// it hydrates, so the effect writes the year of today.
+function CurrentYear() {
+  const root = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (root.current) {
+      root.current.textContent = String(new Date().getFullYear())
+    }
+  }, [])
+  return (
+    <span ref={root} suppressHydrationWarning>
+      {new Date().getFullYear()}
+    </span>
+  )
+}
 
 export default function Footer({ showInvite }: { showInvite: boolean }) {
   return (
@@ -22,7 +40,7 @@ export default function Footer({ showInvite }: { showInvite: boolean }) {
       ) : null}
       <div className="footer-bar">
         <Link className="footer-signature" href="/">
-          Ahmad Zakiy<span>Design Engineer, Jakarta</span>
+          Ahmad Zakiy<span>Design Engineer</span>
         </Link>
         <nav aria-label="Footer" className="footer-links link-list">
           {links.map(({ label, href }) => (
@@ -32,7 +50,9 @@ export default function Footer({ showInvite }: { showInvite: boolean }) {
             </a>
           ))}
         </nav>
-        <span>© {new Date().getFullYear()}</span>
+        <p className="footer-place">
+          <JakartaClock />© <CurrentYear />
+        </p>
       </div>
     </footer>
   )

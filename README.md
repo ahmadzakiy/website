@@ -2,49 +2,22 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, set up your environment variables by creating a `.env.local` file:
+Install the packages and run the development server:
 
 ```bash
-cp .env.local.template .env.local
-```
-
-Edit `.env.local` and add your credentials:
-
-```env
-# Supabase Configuration
-NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
-
-# Google Tag Manager (optional)
-NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
-```
-
-Then, run the development server:
-
-```bash
+pnpm install
 pnpm dev
 ```
 
 Open [http://localhost:9000](http://localhost:9000) with your browser to see the result.
 
-## Supabase Setup
+## Content
 
-This project uses Supabase as the database for storing notes/links data. The database schema is defined in `supabase-setup.sql`.
-
-### Database Structure
-
-- `categories` table: Stores the three main categories (articles, websites, tools)
-- `notes` table: Stores all links with references to categories
-
-### Running the Setup
-
-1. Create a new Supabase project
-2. Run the SQL commands from `supabase-setup.sql` in your Supabase SQL editor
-3. Copy your project URL and anon key to `.env.local`
+Career facts, projects and notes live in `src/data/`. To add a note, add its title and link to `src/data/notes.ts`. [CONTENT.md](CONTENT.md) has the writing rules.
 
 ## Google Tag Manager
 
-Set `NEXT_PUBLIC_GTM_ID` to load the tag manager. Leave it empty to disable it. It loads in every environment where the variable is set, including development.
+Copy `.env.local.template` to `.env.local` and set `NEXT_PUBLIC_GTM_ID` to load the tag manager. Leave it empty to disable it. It loads in every environment where the variable is set, including development.
 
 ## Development
 

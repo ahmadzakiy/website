@@ -116,11 +116,6 @@ export default async function HealthPage() {
             </div>
 
             <div className="flex items-center justify-between">
-              <span>Database Connection</span>
-              <StatusIndicator status="healthy" />
-            </div>
-
-            <div className="flex items-center justify-between">
               <span>Environment Config</span>
               <StatusIndicator status={isProduction ? "healthy" : "warning"} />
             </div>

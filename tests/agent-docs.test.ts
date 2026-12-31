@@ -5,8 +5,16 @@ import { dirname, join } from "node:path"
 import { test } from "node:test"
 import { read } from "./helpers.ts"
 
-const DOCS = ["AGENTS.md", "DESIGN.md", "README.md", ".github/copilot-instructions.md"]
-const REPO_PATH = /`((?:src|tests|public|\.agents|\.github|node_modules)\/[^`\s*]*)`/g
+const DOCS = [
+  "AGENTS.md",
+  "CONTENT.md",
+  "README.md",
+  "docs/PRODUCT.md",
+  "docs/DESIGN.md",
+  "docs/SECURITY.md",
+  ".github/copilot-instructions.md",
+]
+const REPO_PATH = /`((?:src|tests|docs|public|\.agents|\.github|node_modules)\/[^`\s*]*)`/g
 const LOCAL_LINK = /\]\((?!https?:|#|mailto:)([^)\s#]+)/g
 const PNPM_SCRIPT = /`(?:rtk )?pnpm ([\w:-]+)`/g
 const PNPM_BUILTINS = ["install", "exec", "add"]

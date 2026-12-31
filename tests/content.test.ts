@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { test } from "node:test"
+import { notesData } from "../src/data/notes.ts"
 import { roles } from "../src/data/profile.ts"
 import { projects } from "../src/data/projects.ts"
 import { read, sourceFiles } from "./helpers.ts"
@@ -35,6 +36,18 @@ test("projects have unique ids and visible copy", () => {
   }
 })
 
+test("every note has a title and a valid link, and appears once", () => {
+  for (const [category, items] of Object.entries(notesData)) {
+    assert.ok(items.length > 0, `${category} is empty`)
+  }
+  const notes = Object.values(notesData).flat()
+  for (const { href, title } of notes) {
+    assert.ok(title.trim(), `${href} has no title`)
+    assert.ok(URL.canParse(href), `${title}: ${href} is not a valid address`)
+  }
+  assert.equal(new Set(notes.map(({ href }) => href)).size, notes.length, "a link appears twice")
+})
+
 test("roles run newest first without gaps", () => {
   assert.equal(roles[0].end, "Present")
   for (const [index, role] of roles.slice(1).entries()) {
@@ -51,7 +64,7 @@ test("no phone number is published", () => {
   )
 })
 
-// Work listings use square artwork beside the title. See DESIGN.md.
+// Work listings use square artwork beside the title. See docs/DESIGN.md.
 test("work thumbnails exist and are square", () => {
   for (const { id, thumbnail } of projects) {
     const { width, height } = jpegSize(join("public", thumbnail))
