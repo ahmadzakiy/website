@@ -7,10 +7,10 @@ import { background, cvPath, education, roles, toolkit } from "@/data/profile"
 import { projects } from "@/data/projects"
 
 export const metadata: Metadata = {
-  title: "Works — Ahmad Zakiy",
+  title: "Works",
   description:
     "8+ years across frontend engineering and design systems at Mekari, Bukalapak, tiket.com, and NoLimit, plus independent projects.",
-  alternates: { types: { "text/markdown": "/work.md" } },
+  alternates: { canonical: "/work", types: { "text/markdown": "/work.md" } },
 }
 
 const independentProjects = projects.filter(({ id }) => id !== "pixel")

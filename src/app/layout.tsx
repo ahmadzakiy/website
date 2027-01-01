@@ -41,13 +41,18 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Ahmad Zakiy — Design Engineer",
+  title: {
+    default: "Ahmad Zakiy — Design Engineer in Jakarta, Indonesia",
+    template: "%s — Ahmad Zakiy, Design Engineer in Jakarta",
+  },
   description:
     "Ahmad Zakiy is a Design Engineer building the systems that help people and AI agents turn ideas into working software.",
   icons: {
     icon: "/icon.png",
     apple: "/zakiy.png",
   },
+  // Each page fills in its own title and description. The picture is opengraph-image.jpg.
+  openGraph: { type: "website", siteName: "Ahmad Zakiy", url: "./" },
 }
 
 export default function RootLayout({

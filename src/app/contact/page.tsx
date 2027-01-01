@@ -3,9 +3,9 @@ import type { Metadata } from "next"
 import { email, socialLinks } from "@/data/profile"
 
 export const metadata: Metadata = {
-  title: "Contact — Ahmad Zakiy",
+  title: "Contact",
   description: "Get in touch with Ahmad Zakiy, a Design Engineer based in Jakarta, Indonesia.",
-  alternates: { types: { "text/markdown": "/contact.md" } },
+  alternates: { canonical: "/contact", types: { "text/markdown": "/contact.md" } },
 }
 
 export default function ContactPage() {

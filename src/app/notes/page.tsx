@@ -3,9 +3,10 @@ import type { Metadata } from "next"
 import { notesData } from "@/data/notes"
 
 export const metadata: Metadata = {
-  title: "Notes — Ahmad Zakiy",
-  description: "Articles, websites, and tools Ahmad Zakiy keeps coming back to.",
-  alternates: { types: { "text/markdown": "/notes.md" } },
+  title: "Notes",
+  description:
+    "Articles, websites, and tools Ahmad Zakiy keeps coming back to, on design systems, UI engineering, React, CSS, and AI agents.",
+  alternates: { canonical: "/notes", types: { "text/markdown": "/notes.md" } },
 }
 
 const categories = [

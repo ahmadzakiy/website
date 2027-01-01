@@ -8,7 +8,7 @@ import { AuroraBackground } from "@/components/ui/aurora-background"
 import { pixelDocsUrl, profileJsonLd, roles } from "@/data/profile"
 
 export const metadata: Metadata = {
-  alternates: { types: { "text/markdown": "/llms.txt" } },
+  alternates: { canonical: "/", types: { "text/markdown": "/llms.txt" } },
 }
 
 export default function Home() {

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import InstantlyRebuild from "./instantly-rebuild"
 
 export const metadata: Metadata = {
-  title: "Instantly — Rebuild",
+  title: { absolute: "Instantly — Rebuild" },
   description: "Instantly.ai homepage rebuilt section by section in this project.",
   robots: { index: false },
 }

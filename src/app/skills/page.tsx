@@ -5,9 +5,10 @@ import { skills } from "@/data/skills"
 import { skillsRepo, skillsRepoUrl } from "@/lib/skills"
 
 export const metadata: Metadata = {
-  title: "Skills — Ahmad Zakiy",
-  description: "Agent skills by Ahmad Zakiy. Install them with npx skills.",
-  alternates: { types: { "text/markdown": "/skills.md" } },
+  title: "Skills",
+  description:
+    "Agent skills by Ahmad Zakiy: reusable instructions for Claude Code, Codex, and Cursor that you install from your terminal.",
+  alternates: { canonical: "/skills", types: { "text/markdown": "/skills.md" } },
 }
 
 export default function SkillsPage() {

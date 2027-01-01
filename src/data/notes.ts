@@ -73,7 +73,8 @@ export const notesData: NotesData = {
       title: "Design Elements and Principles",
     },
     {
-      href: "https://spotify.design/article/the-paradox-of-design-systems",
+      // Spotify closed its design site, so this is the archived copy.
+      href: "https://web.archive.org/web/20250917091617/https://spotify.design/article/the-paradox-of-design-systems",
       title: "The Paradox of Design Systems",
     },
     {

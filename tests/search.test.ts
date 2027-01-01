@@ -4,7 +4,7 @@ import { test } from "node:test"
 import { profileJsonLd, siteUrl } from "../src/data/profile.ts"
 import { read } from "./helpers.ts"
 
-const HIDDEN = /index: false/
+const HIDDEN = /^ {2}robots: \{ index: false \}/m
 
 const sitemap = read("src/app/sitemap.ts")
 const listed = [...sitemap.matchAll(/"(\/[\w-]*)"/g)].map(([, page]) => page)
@@ -23,6 +23,7 @@ test("the sitemap lists real pages that search engines may show", () => {
     const file = [`src/app${page}/page.tsx`, `src/app${page}/[[...page]]/page.tsx`].find(existsSync)
     assert.ok(file, `${page} has no page`)
     assert.doesNotMatch(read(file), HIDDEN, `${page} is hidden from search`)
+    assert.ok(read(file).includes(`canonical: "${page}"`), `${page} does not name its own address`)
   }
 })
 

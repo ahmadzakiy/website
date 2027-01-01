@@ -20,9 +20,9 @@ import { projects } from "@/data/projects"
 import { agentFiles } from "@/lib/agent-files"
 
 export const metadata: Metadata = {
-  title: "Design system — Ahmad Zakiy",
+  title: "Design system",
   description: "The tokens, components, patterns, and visuals behind this site, shown live.",
-  alternates: { types: { "text/markdown": "/design.md" } },
+  alternates: { canonical: "/design-system", types: { "text/markdown": "/design.md" } },
 }
 
 const CSS_FILE = "src/app/portfolio.css"

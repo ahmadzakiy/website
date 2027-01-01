@@ -7,17 +7,25 @@ import { siteUrl } from "@/data/profile"
 import { agentFiles, findAgentFile } from "@/lib/agent-files"
 
 export const dynamicParams = false
-export const metadata: Metadata = {
-  title: "For agents — Ahmad Zakiy",
-  description:
-    "What AI agents read when they visit this site: the same content, as plain Markdown.",
-  alternates: { types: { "text/markdown": "/llms.txt" } },
+type Props = { params: Promise<{ page?: string[] }> }
+
+// The other files repeat the pages as Markdown, so only the first one belongs in search.
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { page } = await params
+  return {
+    title: "For agents",
+    description:
+      "What AI agents read when they visit this site: the same content, as plain Markdown.",
+    ...(page
+      ? { robots: { index: false } }
+      : { alternates: { canonical: "/agents", types: { "text/markdown": "/llms.txt" } } }),
+  }
 }
 
 export const generateStaticParams = () =>
   Object.keys(agentFiles).map((name) => ({ page: name === "index" ? [] : [name] }))
 
-export default async function AgentsPage({ params }: { params: Promise<{ page?: string[] }> }) {
+export default async function AgentsPage({ params }: Props) {
   const { page = ["index"] } = await params
   const found = page.length === 1 ? findAgentFile(page[0]) : undefined
   if (!found) {

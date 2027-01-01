@@ -33,6 +33,13 @@ const nextConfig: NextConfig = {
   },
   redirects() {
     return [
+      // One address per page, or search engines pick one themselves.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ahmadzakiy.com" }],
+        destination: "https://ahmadzakiy.com/:path*",
+        permanent: true,
+      },
       { source: "/projects", destination: "/work", permanent: true },
       { source: "/figma", destination: "/work", permanent: true },
       { source: "/links", destination: "/contact", permanent: true },
