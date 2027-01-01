@@ -9,7 +9,6 @@ import { read, sourceFiles } from "./helpers.ts"
 
 const LOCAL_ASSET = /["'(](\/[\w/-]+\.(?:png|jpe?g|svg|webp|avif))["')]/g
 const PHONE_NUMBER = /\+62[\s\d-]{8,}/
-const PUBLIC_ENV = /process\.env\.(NEXT_PUBLIC_\w+)/g
 const JPEG_MARKER = 0xff
 const JPEG_HEADER_LENGTH = 2
 // SOF markers carry the frame size; C4, C8 and CC share the range but do not.
@@ -96,13 +95,4 @@ test("local images referenced by the site exist in public/", () => {
       .map((asset) => `${path} → ${asset}`),
   )
   assert.deepEqual(missing, [])
-})
-
-test("every public env var the code reads is in .env.local.template", () => {
-  const template = read(".env.local.template")
-  const used = sourceFiles("src", [".ts", ".tsx"]).flatMap((path) =>
-    [...read(path).matchAll(PUBLIC_ENV)].map(([, name]) => name),
-  )
-  const undocumented = [...new Set(used)].filter((name) => !template.includes(`${name}=`))
-  assert.deepEqual(undocumented, [])
 })

@@ -15,9 +15,9 @@ Open [http://localhost:9000](http://localhost:9000) with your browser to see the
 
 Career facts, projects and notes live in `src/data/`. To add a note, add its title and link to `src/data/notes.ts`. [CONTENT.md](CONTENT.md) has the writing rules.
 
-## Google Tag Manager
+## Analytics
 
-Copy `.env.local.template` to `.env.local` and set `NEXT_PUBLIC_GTM_ID` to load the tag manager. Leave it empty to disable it. It loads in every environment where the variable is set, including development.
+`src/components/analytics.tsx` loads Google Analytics on ahmadzakiy.com only, so local and preview visits are not counted. It also records clicks on the CV and on the email links.
 
 ## Development
 

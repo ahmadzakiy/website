@@ -1,6 +1,6 @@
-import { GoogleTagManager } from "@next/third-parties/google"
 import type { Metadata, Viewport } from "next"
 import { Geist_Mono, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google"
+import { Analytics } from "@/components/analytics"
 import SiteShell from "@/components/site-shell"
 import "./globals.css"
 import "./portfolio.css"
@@ -75,9 +75,7 @@ export default function RootLayout({
           "relative z-10",
         )}
       >
-        {process.env.NEXT_PUBLIC_GTM_ID && (
-          <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
-        )}
+        <Analytics />
         <ThemeProvider>
           <SiteShell>{children}</SiteShell>
         </ThemeProvider>

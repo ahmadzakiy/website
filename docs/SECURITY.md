@@ -12,7 +12,7 @@ There are no visitor accounts, forms, payments or uploads. What can be damaged i
 | --- | --- |
 | The live site | Cloudflare Workers. Every push to `main` of this public repo deploys |
 | The skills shown on `/skills` | The `ahmadzakiy/skills` repo, installed as `zakiy-skills` |
-| Scripts loaded by the tag manager | The Google Tag Manager account |
+| The analytics script | Google Analytics, loaded by `src/components/analytics.tsx` |
 | The phone number on the CV | Not in this repo, and it must stay out |
 
 The repo holds no secrets. `NEXT_PUBLIC_` values are public by design, so never give a secret that prefix.
@@ -21,7 +21,7 @@ The repo holds no secrets. `NEXT_PUBLIC_` values are public by design, so never 
 
 - **Visitors** send only a page address, an `Accept` header and their own appearance settings from the browser's storage.
 - **The skills repo** can start a deploy here. See the first threat.
-- **Tag manager scripts** run on every page with full access to it.
+- **The Google Analytics script** runs on every page with full access to it.
 - **`/instantly`** loads images from another host, `assets.21st.dev`. The other pages load only their own.
 
 ## Threats, and what the code does
@@ -39,8 +39,8 @@ The owner accepted these on 2026-12-31. Do not "fix" them.
 
 - **Crawlers and AI agents may read everything, including the email address and work history.** `src/app/robots.ts` welcomes every crawler. Do not add bot blocking, and do not hide the email address.
 - **Skill updates go live without review.** The owner controls both repos, the site shows only text from each `SKILL.md`, and `pnpm check` runs before the push.
-- **The tag manager loads without asking the visitor.** The owner wants visitor data without a banner over the page. Privacy laws such as the GDPR can require consent, so ask again before you add a script that collects more.
-- **There is no Content-Security-Policy.** There is no sign-in, form or visitor data to steal, and the policy would need exceptions for the tag manager and the theme script.
+- **Google Analytics loads without asking the visitor.** The owner wants visitor data without a banner over the page. Privacy laws such as the GDPR can require consent, so ask again before you add a script that collects more.
+- **There is no Content-Security-Policy.** There is no sign-in, form or visitor data to steal, and the policy would need exceptions for Google Analytics and the theme script.
 
 ## Ask before you
 
